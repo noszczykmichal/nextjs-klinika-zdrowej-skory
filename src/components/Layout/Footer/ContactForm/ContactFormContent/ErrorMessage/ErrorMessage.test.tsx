@@ -3,14 +3,14 @@ import { render, screen } from "@testing-library/react";
 import ErrorMessage from "@/components/Layout/Footer/ContactForm/ContactFormContent/ErrorMessage/ErrorMessage";
 
 describe("ErrorMessage component", () => {
-  const setErrorMock = jest.fn();
+  const setErrorMock = vi.fn();
   const errorDataMock = {
     errorMessage: "Error Test Message",
     hasError: true,
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it("renders errorMessage component when hasError equals true", () => {
@@ -31,16 +31,16 @@ describe("ErrorMessage component", () => {
   });
 
   it("calls setErrorHandler after timeout when hasError is true", () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
 
     render(
       <ErrorMessage setErrorHandler={setErrorMock} errorData={errorDataMock} />,
     );
 
     expect(setErrorMock).not.toHaveBeenCalled();
-    jest.advanceTimersByTime(4000);
+    vi.advanceTimersByTime(4000);
     expect(setErrorMock).toHaveBeenCalledTimes(1);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it("does not render errorMessage component when hasError equals false", () => {

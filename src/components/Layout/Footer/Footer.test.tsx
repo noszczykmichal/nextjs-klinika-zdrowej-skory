@@ -1,10 +1,10 @@
-// SVGR isn't applied under Jest, so the logo SVG has to be stubbed as a component
-jest.mock("@/assets/icons/on-logo.svg", () => ({
+// SVGR isn't applied under Vitest, so the logo SVG has to be stubbed as a component
+vi.mock("@/assets/icons/on-logo.svg", () => ({
   __esModule: true,
   default: () => <svg data-testid="logo-svg" />,
 }));
 
-jest.mock("@/components/Layout/Footer/ContactForm/ContactForm", () => ({
+vi.mock("@/components/Layout/Footer/ContactForm/ContactForm", () => ({
   __esModule: true,
   default: () => <div data-testid="contact-form" />,
 }));

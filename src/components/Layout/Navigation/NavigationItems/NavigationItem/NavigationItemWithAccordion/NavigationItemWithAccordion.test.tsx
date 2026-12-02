@@ -1,4 +1,4 @@
-jest.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({
   usePathname: () => "/zabiegi/laseroterapia",
 }));
 
@@ -52,7 +52,7 @@ describe("NavigationItemWithAccordion Component", () => {
   });
 
   it("calls onClick handler when a link in the accordion is clicked", () => {
-    const onClickMock = jest.fn();
+    const onClickMock = vi.fn();
 
     render(
       <NavigationItemWithAccordion

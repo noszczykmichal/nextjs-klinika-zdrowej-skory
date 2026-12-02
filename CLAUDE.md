@@ -13,14 +13,14 @@ npm ci --legacy-peer-deps   # install (CI uses --legacy-peer-deps; plain install
 npm run dev                 # dev server with Turbopack (http://localhost:3000)
 npm run build && npm start  # production build / serve
 npm run lint                # ESLint (flat config, includes jsx-a11y + prettier)
-npm test                    # Jest component tests (coverage is always collected)
-npx jest path/to/Component.test.tsx      # single test file
-npx jest -t "test name"                  # single test by name
+npm test                    # Vitest component tests (coverage is always collected)
+npx vitest run path/to/Component.test.tsx  # single test file
+npx vitest run -t "test name"             # single test by name
 npm run coverage:ci         # what CI runs for unit tests
 npm run cypress:run-e2e     # Cypress e2e — requires the app running on :3000
 ```
 
-CI ([.github/workflows/ci.yaml](.github/workflows/ci.yaml)) on push/PR to `main`/`dev`: lint → Jest → build + Cypress e2e (Chrome).
+CI ([.github/workflows/ci.yaml](.github/workflows/ci.yaml)) on push/PR to `main`/`dev`: lint → Vitest → build + Cypress e2e (Chrome).
 
 ## Architecture
 
@@ -44,7 +44,7 @@ Three parallel resource sections share the same 3-level structure — index → 
 - `src/components/ui/*.tsx` — shadcn/ui generated components (config in `components.json`); excluded from coverage, `sidebar.tsx`/`carousel.tsx` excluded from lint. Prefer not to hand-edit.
 - `src/components/ui/custom/` — project-specific reusable components (shared across the three resource sections).
 - `src/components/<PageName>/` — page-specific components. Each component has its own folder `Name/Name.tsx` with a colocated `Name.test.tsx`.
-- Global UI state (mobile side-nav open/closed) is in [src/store/uiContext.tsx](src/store/uiContext.tsx). In tests wrap components with `MockProvider` from [src/test-utils/mockContextProvider.tsx](src/test-utils/mockContextProvider.tsx); shared fixtures in `src/test-utils/mockData.ts`.
+- Global UI state (mobile side-nav open/closed) is in [src/store/uiContext.tsx](src/store/uiContext.tsx). Tests run on Vitest (`vitest.config.mts`, jsdom, globals enabled — use `vi.*`, not `jest.*`); static image imports are stubbed as `StaticImageData` and SVG imports must be mocked with `vi.mock`. In tests wrap components with `MockProvider` from [src/test-utils/mockContextProvider.tsx](src/test-utils/mockContextProvider.tsx); shared fixtures in `src/test-utils/mockData.ts`.
 - Forms use React Final Form and POST to Formspree (contact form in the footer, course enrollment form).
 - SVG imports become React components via SVGR (configured for both webpack and Turbopack in `next.config.ts`); use `*.svg?url` to get a URL under webpack.
 

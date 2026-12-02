@@ -47,7 +47,7 @@ The project leverages a modern frontend stack and integrates with a headless CMS
 - SVGs: [SVGR](https://react-svgr.com/)
 - CMS: [Sanity](https://www.sanity.io/)
 - Code Quality: [ESLint](https://eslint.org/), [Prettier](https://prettier.io/)
-- Testing: [Cypress](https://www.cypress.io/), [Jest](https://jestjs.io/)
+- Testing: [Cypress](https://www.cypress.io/), [Vitest](https://vitest.dev/)
 - CI/CD: Custom GitHub Actions pipeline (linting, component testing, e2e testing) → [Vercel](https://vercel.com/) handles final build & deployment
 
 ## Contact

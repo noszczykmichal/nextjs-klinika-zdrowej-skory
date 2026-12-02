@@ -1,4 +1,4 @@
-jest.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({
   usePathname: () => "/zabiegi/laseroterapia",
 }));
 
