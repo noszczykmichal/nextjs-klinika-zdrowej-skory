@@ -5,7 +5,7 @@ import Footer from "@/components/Layout/Footer/Footer";
 import Navigation from "@/components/Layout/Navigation/Navigation";
 import { getNavData } from "@/utils/sanityPageData";
 import StructuredData from "@/app/StructuredData";
-import { GoogleTag } from "@/components/analytics/GoogleTag";
+import { GoogleTag } from "@/components/analytics/GoogleTag/GoogleTag";
 import { ContactTracking } from "@/components/analytics/ContactTracking/ContactTracking";
 import { CookieConsent } from "@/components/analytics/CookieConsent/CookieConsent";
 import { SpeedInsights } from "@vercel/speed-insights/next";
