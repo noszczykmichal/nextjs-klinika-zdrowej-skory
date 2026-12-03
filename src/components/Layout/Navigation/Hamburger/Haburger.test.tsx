@@ -1,6 +1,6 @@
-const hookClickHandlerMock = jest.fn();
+const hookClickHandlerMock = vi.hoisted(() => vi.fn());
 
-jest.mock("@/hooks/useMobileNav.ts", () => ({
+vi.mock("@/hooks/useMobileNav.ts", () => ({
   useMobileNav: () => ({ onClickHandler: hookClickHandlerMock }),
 }));
 
@@ -10,7 +10,7 @@ import MockProvider from "@/test-utils/mockContextProvider";
 import Hamburger from "@/components/Layout/Navigation/Hamburger/Hamburger";
 
 describe("Hamburger component", () => {
-  const onClickHandlerMock = jest.fn();
+  const onClickHandlerMock = vi.fn();
   const customProviderValue = {
     isMenuOpen: true,
     menuToggleHandler: () => {},
@@ -18,7 +18,7 @@ describe("Hamburger component", () => {
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it("applies correct styles when the mobile menu is CLOSED", () => {

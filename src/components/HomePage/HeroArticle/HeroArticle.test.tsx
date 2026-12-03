@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { homePageArticleContent } from "@/utils/config";
 import HeroArticle from "@/components/HomePage/HeroArticle/HeroArticle";
 
-jest.mock("next-reveal", () => ({
+vi.mock("next-reveal", () => ({
   RevealWrapper: ({ children }: { children: React.ReactNode }) => (
     <>{children}</>
   ),

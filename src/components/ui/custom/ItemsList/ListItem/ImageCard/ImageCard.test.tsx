@@ -4,8 +4,8 @@ import { urlFor } from "@/utils/clientSideUtils";
 import ImageCard from "@/components/ui/custom/ItemsList/ListItem/ImageCard/ImageCard";
 import { ListItemData } from "@/types/types";
 
-jest.mock("@/utils/clientSideUtils", () => ({
-  urlFor: jest.fn(),
+vi.mock("@/utils/clientSideUtils", () => ({
+  urlFor: vi.fn(),
 }));
 
 describe("ImageCard component", () => {
@@ -29,9 +29,9 @@ describe("ImageCard component", () => {
   const rootRoute = "blog";
 
   beforeEach(() => {
-    (urlFor as jest.Mock).mockReturnValue({
+    vi.mocked(urlFor).mockReturnValue({
       fit: () => ({ url: () => "https://example.com/test.jpg" }),
-    });
+    } as unknown as ReturnType<typeof urlFor>);
   });
 
   it("renders link with correct href", () => {

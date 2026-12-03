@@ -1,6 +1,6 @@
-const hookClickHandlerMock = jest.fn();
+const hookClickHandlerMock = vi.hoisted(() => vi.fn());
 
-jest.mock("@/hooks/useMobileNav.ts", () => ({
+vi.mock("@/hooks/useMobileNav.ts", () => ({
   useMobileNav: () => ({ onClickHandler: hookClickHandlerMock }),
 }));
 
@@ -15,10 +15,10 @@ describe("Backdrop component", () => {
     menuToggleHandler: () => {},
     closeSideNavHandler: () => {},
   };
-  const propsClickHandler = jest.fn();
+  const propsClickHandler = vi.fn();
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it("applies blur class when isMenuOpen is TRUE", () => {

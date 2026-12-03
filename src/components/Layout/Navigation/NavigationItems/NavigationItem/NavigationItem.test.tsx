@@ -1,5 +1,5 @@
-jest.mock("next/navigation", () => ({
-  usePathname: () => "/zabiegi",
+vi.mock("next/navigation", () => ({
+  usePathname: vi.fn(() => "/zabiegi"),
 }));
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -7,7 +7,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { mockNavData } from "@/test-utils/mockData";
 import { NavigationMenu } from "@/components/ui/navigation-menu";
 import NavigationItem from "@/components/Layout/Navigation/NavigationItems/NavigationItem/NavigationItem";
-import nextNavigation from "next/navigation";
+import { usePathname } from "next/navigation";
 import { NavConfigItem } from "@/types/types";
 
 describe("NavigationItem Component", () => {
@@ -18,11 +18,11 @@ describe("NavigationItem Component", () => {
   };
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.mocked(usePathname).mockReset();
   });
 
   it("applies active link styling when pathname matches href", () => {
-    jest.spyOn(nextNavigation, "usePathname").mockReturnValue("/blog");
+    vi.mocked(usePathname).mockReturnValue("/blog");
 
     render(
       <NavigationMenu>
@@ -125,7 +125,7 @@ describe("NavigationItem Component", () => {
 
   it("correctly invokes onClick handler when the link is clicked", () => {
     mockLinkData = { id: "o-nas", label: "O nas", href: "/o-nas" };
-    const onClickMock = jest.fn();
+    const onClickMock = vi.fn();
 
     render(
       <NavigationMenu>

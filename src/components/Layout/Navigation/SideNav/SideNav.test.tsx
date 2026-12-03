@@ -1,9 +1,9 @@
-jest.mock("react-dom", () => ({
-  ...jest.requireActual("react-dom"),
+vi.mock("react-dom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-dom")>()),
   createPortal: (node: React.ReactNode) => node,
 }));
 
-jest.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({
   usePathname: () => "/",
 }));
 
@@ -14,7 +14,7 @@ import { mockNavData } from "@/test-utils/mockData";
 import SideNav from "@/components/Layout/Navigation/SideNav/SideNav";
 
 describe("SideNav component", () => {
-  const mockOnBackdropClick = jest.fn();
+  const mockOnBackdropClick = vi.fn();
   const customProviderValue = {
     isMenuOpen: true,
     menuToggleHandler: () => {},
@@ -68,7 +68,7 @@ describe("SideNav component", () => {
   });
 
   it("calls closeSideNavHandler when viewport is ≥ 1024px", () => {
-    const closeSideNavMock = jest.fn();
+    const closeSideNavMock = vi.fn();
 
     const customProviderValue = {
       isMenuOpen: true,
