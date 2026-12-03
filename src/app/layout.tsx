@@ -7,7 +7,7 @@ import { getNavData } from "@/utils/sanityPageData";
 import StructuredData from "@/app/StructuredData";
 import { GoogleTag } from "@/components/analytics/GoogleTag";
 import { ContactTracking } from "@/components/analytics/ContactTracking";
-import { CookieConsent } from "@/components/analytics/CookieConsent";
+import { CookieConsent } from "@/components/analytics/CookieConsent/CookieConsent";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.css";
 

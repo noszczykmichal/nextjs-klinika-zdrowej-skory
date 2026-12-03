@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 
-import { CookieConsent } from "@/components/analytics/CookieConsent";
+import { CookieConsent } from "@/components/analytics/CookieConsent/CookieConsent";
 import { CONSENT_KEY, updateConsent } from "@/lib/gtag";
 
 vi.mock("@/lib/gtag", async (importOriginal) => ({
