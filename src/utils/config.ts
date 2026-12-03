@@ -117,7 +117,7 @@ const fieldRegistry: FormFieldConfig[] = [
     validator: (v: unknown) => {
       const val = typeof v === "string" ? v.trim() : "";
 
-      return validator.isEmpty(val) || !validator.isLength(val, { min: 4 })
+      return validator.isEmpty(val) || !validator.isLength(val, { min: 3 })
         ? "To pole jest wymagane"
         : undefined;
     },
@@ -129,7 +129,7 @@ const fieldRegistry: FormFieldConfig[] = [
     validator: (v: unknown) => {
       const val = typeof v === "string" ? v.trim() : "";
 
-      return validator.isEmpty(val) || !validator.isLength(val, { min: 4 })
+      return validator.isEmpty(val) || !validator.isLength(val, { min: 3 })
         ? "To pole jest wymagane"
         : undefined;
     },
@@ -160,11 +160,9 @@ const fieldRegistry: FormFieldConfig[] = [
       if (validator.isEmpty(val)) {
         return "To pole jest wymagane";
       }
-      if (
-        !validator.isNumeric(val, { locale: "pl-PL" }) ||
-        !validator.isLength(val, { min: 9, max: 9 })
-      ) {
-        return "Podaj 9 cyfr bez spacji, np. 123456789";
+      // 9 digits, plus room for a country code of up to 3 digits (e.g. +380).
+      if (!/^\+?\d{9,12}$/.test(val)) {
+        return "Podaj od 9 do 12 cyfr bez spacji, np. 123456789 lub +48123456789";
       }
       return undefined;
     },

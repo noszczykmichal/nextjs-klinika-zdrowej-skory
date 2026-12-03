@@ -69,7 +69,7 @@ describe("EnrollmentFormField component", () => {
       fireEvent.blur(input);
 
       expect(
-        screen.queryByText(/To pole jest wymagane|Podaj 9 cyfr/),
+        screen.queryByText(/To pole jest wymagane|Podaj od 9 do 12 cyfr/),
       ).toBeNull();
     });
   });
