@@ -41,9 +41,9 @@ export default defineConfig({
       enabled: true,
       provider: "v8",
       reportsDirectory: "coverage",
-      include: ["src/components/**/*.{ts,tsx}"],
+      include: ["src/{components,hooks,lib,store,utils}/**/*.{ts,tsx}"],
       exclude: [
-        "src/components/**/*.test.{ts,tsx}",
+        "src/**/*.test.{ts,tsx}",
         "src/components/ui/*.{ts,tsx}",
       ],
     },

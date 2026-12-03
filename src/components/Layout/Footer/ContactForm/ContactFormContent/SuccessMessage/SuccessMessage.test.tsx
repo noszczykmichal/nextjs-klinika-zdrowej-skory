@@ -3,20 +3,18 @@ import { render, screen } from "@testing-library/react";
 import SuccessMessage from "@/components/Layout/Footer/ContactForm/ContactFormContent/SuccessMessage/SuccessMessage";
 
 describe("SuccessMessage component", () => {
-  it("renders SuccessMessage component when show success is true", () => {
+  it("renders a named status region when showSuccess is true", () => {
     render(<SuccessMessage showSuccess={true} />);
 
-    const successMessageEl = screen.getByTestId("success-message");
+    const status = screen.getByRole("status", { name: "Wiadomość wysłana!" });
 
-    expect(successMessageEl).toBeInTheDocument();
-    expect(screen.getByText("Wiadomość wysłana!")).toBeInTheDocument();
+    expect(status).toBeInTheDocument();
+    expect(status).toHaveAccessibleDescription("Dziękujemy za kontakt.");
   });
 
-  it("does not render SuccessMessage component when show success is false", () => {
+  it("does not render the status region when showSuccess is false", () => {
     render(<SuccessMessage showSuccess={false} />);
 
-    const successMessageEl = screen.queryByTestId("success-message");
-
-    expect(successMessageEl).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

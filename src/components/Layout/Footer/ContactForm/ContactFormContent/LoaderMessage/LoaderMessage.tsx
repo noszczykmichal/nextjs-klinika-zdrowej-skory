@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 
 import Loader from "@/components/ui/custom/Loader/Loader";
@@ -9,6 +9,7 @@ interface LoaderMessageProps {
 
 export default function LoaderMessage({ submitting }: LoaderMessageProps) {
   const nodeRef = useRef<HTMLDivElement>(null);
+  const labelId = useId();
 
   return (
     <CSSTransition
@@ -22,10 +23,13 @@ export default function LoaderMessage({ submitting }: LoaderMessageProps) {
       <div
         className="bg-black-100 absolute inset-0 flex flex-col items-center justify-center rounded-lg opacity-90"
         ref={nodeRef}
-        data-testid="loader-message"
+        role="status"
+        aria-labelledby={labelId}
       >
         <Loader />
-        <p className="text-white-100">Wysyłanie...</p>
+        <p id={labelId} className="text-white-100">
+          Wysyłanie...
+        </p>
       </div>
     </CSSTransition>
   );

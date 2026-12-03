@@ -5,59 +5,54 @@ import ErrorMessage from "@/components/Layout/Footer/ContactForm/ContactFormCont
 describe("ErrorMessage component", () => {
   const setErrorMock = vi.fn();
   const errorDataMock = {
-    errorMessage: "Error Test Message",
+    errorMessage: "Nie udało się wysłać wiadomości",
     hasError: true,
   };
 
-  beforeEach(() => {
-    vi.clearAllMocks();
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
-  it("renders errorMessage component when hasError equals true", () => {
+  it("renders a named alert with the error details when hasError is true", () => {
     render(
       <ErrorMessage setErrorHandler={setErrorMock} errorData={errorDataMock} />,
     );
 
-    const errorOverlay = screen.getByTestId("error-overlay");
+    const alert = screen.getByRole("alert", { name: "Coś poszło nie tak..." });
 
-    expect(errorOverlay).toBeInTheDocument();
-    expect(screen.getByText("Coś poszło nie tak...")).toBeInTheDocument();
-    expect(screen.getByText("Błąd: Error Test Message")).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Spróbuj ponownie później lub skontaktuj się z nami telefonicznie.",
-      ),
-    ).toBeInTheDocument();
+    expect(alert).toHaveAccessibleDescription(
+      "Błąd: Nie udało się wysłać wiadomości Spróbuj ponownie później lub skontaktuj się z nami telefonicznie.",
+    );
   });
 
-  it("calls setErrorHandler after timeout when hasError is true", () => {
+  it("clears hasError after 4 seconds, keeping the error message", () => {
     vi.useFakeTimers();
 
     render(
       <ErrorMessage setErrorHandler={setErrorMock} errorData={errorDataMock} />,
     );
 
+    vi.advanceTimersByTime(3999);
     expect(setErrorMock).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(4000);
+
+    vi.advanceTimersByTime(1);
     expect(setErrorMock).toHaveBeenCalledTimes(1);
-    vi.useRealTimers();
+
+    const updater = setErrorMock.mock.calls[0][0];
+    expect(updater(errorDataMock)).toEqual({
+      errorMessage: "Nie udało się wysłać wiadomości",
+      hasError: false,
+    });
   });
 
-  it("does not render errorMessage component when hasError equals false", () => {
-    const customErrorProps = {
-      ...errorDataMock,
-      hasError: false,
-    };
-
+  it("does not render the alert when hasError is false", () => {
     render(
       <ErrorMessage
         setErrorHandler={setErrorMock}
-        errorData={customErrorProps}
+        errorData={{ ...errorDataMock, hasError: false }}
       />,
     );
 
-    const errorOverlay = screen.queryByTestId("error-overlay");
-
-    expect(errorOverlay).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

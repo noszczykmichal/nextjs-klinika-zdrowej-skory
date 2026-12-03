@@ -3,22 +3,19 @@ import { render, screen } from "@testing-library/react";
 import LoaderMessage from "@/components/Layout/Footer/ContactForm/ContactFormContent/LoaderMessage/LoaderMessage";
 
 describe("LoaderMessage component", () => {
-  it("displays the loader and message when submitting is true", () => {
+  it("renders a named status region with the spinner when submitting is true", () => {
     render(<LoaderMessage submitting />);
 
-    const loaderMessageEl = screen.getByTestId("loader-message");
-    const messageEl = screen.getByText("Wysyłanie...");
-    const spinner = screen.getByTestId("loader");
+    const status = screen.getByRole("status", { name: "Wysyłanie..." });
 
-    expect(loaderMessageEl).toBeInTheDocument();
-    expect(messageEl).toBeInTheDocument();
-    expect(spinner).toBeInTheDocument();
+    expect(status).toBeInTheDocument();
+    // The spinner is decorative and has no role, so it is found by test id.
+    expect(screen.getByTestId("loader")).toBeInTheDocument();
   });
-  it("does not render when submitting is false", () => {
+
+  it("does not render the status region when submitting is false", () => {
     render(<LoaderMessage submitting={false} />);
 
-    const loaderMessageEl = screen.queryByTestId("loader-message");
-
-    expect(loaderMessageEl).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });
