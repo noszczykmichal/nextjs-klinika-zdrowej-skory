@@ -17,7 +17,9 @@ describe("BreadcrumbWrapper component", () => {
   it("always starts with a link to the home page", () => {
     render(<BreadcrumbWrapper routesData={routesData} />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "breadcrumb" });
+    const breadcrumb = screen.getByRole("navigation", {
+      name: "Ścieżka nawigacji",
+    });
 
     expect(
       within(breadcrumb).getByRole("link", { name: "Klinika" }),
@@ -27,7 +29,9 @@ describe("BreadcrumbWrapper component", () => {
   it("links every route except the last one", () => {
     render(<BreadcrumbWrapper routesData={routesData} />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "breadcrumb" });
+    const breadcrumb = screen.getByRole("navigation", {
+      name: "Ścieżka nawigacji",
+    });
 
     expect(
       within(breadcrumb).getByRole("link", { name: "Zabiegi" }),
@@ -40,7 +44,9 @@ describe("BreadcrumbWrapper component", () => {
   it("marks the last route as the current page, without an href", () => {
     render(<BreadcrumbWrapper routesData={routesData} />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "breadcrumb" });
+    const breadcrumb = screen.getByRole("navigation", {
+      name: "Ścieżka nawigacji",
+    });
     const currentPage = within(breadcrumb).getByText("Mezoterapia igłowa");
 
     expect(currentPage).toHaveAttribute("aria-current", "page");
@@ -50,14 +56,18 @@ describe("BreadcrumbWrapper component", () => {
   it("puts a separator before each route", () => {
     render(<BreadcrumbWrapper routesData={routesData} />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "breadcrumb" });
+    const breadcrumb = screen.getByRole("navigation", {
+      name: "Ścieżka nawigacji",
+    });
     expect(countSeparators(breadcrumb)).toBe(routesData.length);
   });
 
   it("treats a single route as the current page", () => {
     render(<BreadcrumbWrapper routesData={[{ routeName: "O nas" }]} />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "breadcrumb" });
+    const breadcrumb = screen.getByRole("navigation", {
+      name: "Ścieżka nawigacji",
+    });
 
     expect(within(breadcrumb).getByText("O nas")).toHaveAttribute(
       "aria-current",
@@ -69,7 +79,9 @@ describe("BreadcrumbWrapper component", () => {
   it("shows only the home link and a trailing separator without routes", () => {
     render(<BreadcrumbWrapper />);
 
-    const breadcrumb = screen.getByRole("navigation", { name: "breadcrumb" });
+    const breadcrumb = screen.getByRole("navigation", {
+      name: "Ścieżka nawigacji",
+    });
 
     expect(
       within(breadcrumb).getByRole("link", { name: "Klinika" }),

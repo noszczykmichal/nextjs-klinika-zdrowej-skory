@@ -17,7 +17,10 @@ interface BreadcrumbWrapperProps {
 
 export function BreadcrumbWrapper({ routesData = [] }: BreadcrumbWrapperProps) {
   return (
-    <Breadcrumb className="breadcrumb-wrapper mx-auto flex w-full max-w-[1300px] justify-start py-[20px]">
+    <Breadcrumb
+      aria-label="Ścieżka nawigacji"
+      className="breadcrumb-wrapper mx-auto flex w-full max-w-325 justify-start py-5"
+    >
       <BreadcrumbList className="breadcrumb-list__post-page">
         <BreadcrumbItem>
           <BreadcrumbLink href="/" className="whitespace-nowrap">
@@ -52,7 +55,7 @@ export function BreadcrumbWrapper({ routesData = [] }: BreadcrumbWrapperProps) {
                   <Slash />
                 </BreadcrumbSeparator>
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="breadcrumb__post-page max-w-[300px] overflow-hidden text-ellipsis whitespace-nowrap">
+                  <BreadcrumbPage className="breadcrumb__post-page max-w-75 overflow-hidden text-ellipsis whitespace-nowrap">
                     {route.routeName}
                   </BreadcrumbPage>
                 </BreadcrumbItem>
