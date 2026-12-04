@@ -33,7 +33,7 @@ export default function ListItem({ itemData }: ListItemProps) {
       viewFactor={0.25}
       easing="cubic-bezier(0.645, 0.045, 0.355, 1)"
     >
-      <li className="grid place-items-start gap-[50px] border-b-1 border-[var(--gray-75)] py-[50px] md:grid-cols-[1fr_2fr] lg:gap-[100px]">
+      <li className="grid place-items-start gap-12.5 border-b border-(--gray-75) py-12.5 md:grid-cols-[1fr_2fr] lg:gap-25">
         <ImageCard itemData={itemData} rootRoute={rootRoute} />
         <ItemSummary itemData={itemData} rootRoute={rootRoute} />
       </li>
