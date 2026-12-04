@@ -14,9 +14,9 @@ const renderTime = ({ remainingTime }: { remainingTime: number }) => {
   }
   return (
     <div className="flex flex-col items-center">
-      <div className="text-[var(--gray-100)]"></div>
+      <div className="text-(--gray-100)"></div>
       <div className="text-[20px]">{remainingTime}</div>
-      <div className="text-[var(--gray-100)]">{timerText}</div>
+      <div className="text-(--gray-100)">{timerText}</div>
     </div>
   );
 };

@@ -49,6 +49,7 @@ export default function EnrollmentFormField({
           renderedInput = (
             <Select value={input.value} onValueChange={input.onChange}>
               <SelectTrigger
+                id={name}
                 className={clsx(sharedClasses, {
                   "text-gray-500": isSelectPlaceholder,
                   "text-black": !isSelectPlaceholder,

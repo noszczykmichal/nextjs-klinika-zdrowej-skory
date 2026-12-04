@@ -5,7 +5,7 @@ import LoaderMessage from "@/components/Layout/Footer/ContactForm/ContactFormCon
 import ErrorMessage from "@/components/Layout/Footer/ContactForm/ContactFormContent/ErrorMessage/ErrorMessage";
 import OutlineButton from "@/components/ui/custom/OutlineButton/OutlineButton";
 import type { BasicEntityReference, FormControls } from "@/types/types";
-import { useFormSuccess } from "@/hooks/useFormSuccess";
+import { useFormSuccess } from "@/hooks/useFormSuccess/useFormSuccess";
 
 interface EnrollmentFormContentProps extends FormControls {
   availableTrainings: BasicEntityReference[];

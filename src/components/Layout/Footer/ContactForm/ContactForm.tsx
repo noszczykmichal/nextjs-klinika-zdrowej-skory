@@ -12,6 +12,8 @@ type ContactFormValues = Pick<
   "full_name" | "email" | "tel" | "message"
 >;
 
+const SUBMIT_ERROR_MESSAGE = "Nie udało się wysłać wiadomości";
+
 export default function ContactForm() {
   const [errorState, setErrorState] = useState({
     errorMessage: "",
@@ -38,16 +40,17 @@ export default function ContactForm() {
 
       if (!sendData.ok || !response.ok) {
         throw new Error(
-          response.errors
-            ?.map((e: { message: string }) => e.message)
-            .join(", ") || "Nie udało się wysłać wiadomości",
+          `Formspree rejected the submission (HTTP ${sendData.status})`,
+          { cause: response },
         );
       }
 
       trackConversion(LABELS.form);
     } catch (error) {
+      // Details are for debugging only; visitors always get a Polish message.
+      console.error("Contact form submission failed:", error);
       setErrorState({
-        errorMessage: `${error}`,
+        errorMessage: SUBMIT_ERROR_MESSAGE,
         hasError: true,
       });
     }

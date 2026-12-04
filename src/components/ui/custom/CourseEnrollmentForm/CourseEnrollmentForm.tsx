@@ -9,6 +9,8 @@ type CourseEnrollmentFormValues = Pick<
   "name" | "surname" | "email" | "tel" | "selected_training" | "privacy_policy"
 >;
 
+const SUBMIT_ERROR_MESSAGE = "Nie udało się wysłać zgłoszenia";
+
 interface CourseEnrollmentFormProps {
   availableTrainings: BasicEntityReference[];
   onSubmit: () => void;
@@ -41,12 +43,17 @@ export default function CourseEnrollmentForm({
       const sendData = await fetch("https://formspree.io/f/xnpaknye", data);
       const response = await sendData.json();
 
-      if (!response.ok) {
-        throw new Error(response.error);
+      if (!sendData.ok || !response.ok) {
+        throw new Error(
+          `Formspree rejected the enrollment (HTTP ${sendData.status})`,
+          { cause: response },
+        );
       }
     } catch (error) {
+      // Details are for debugging only; visitors always get a Polish message.
+      console.error("Course enrollment submission failed:", error);
       setErrorState({
-        errorMessage: `${error}`,
+        errorMessage: SUBMIT_ERROR_MESSAGE,
         hasError: true,
       });
     }

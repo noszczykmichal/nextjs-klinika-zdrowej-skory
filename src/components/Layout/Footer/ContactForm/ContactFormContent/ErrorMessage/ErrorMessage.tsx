@@ -1,5 +1,5 @@
 import { ErrorState } from "@/types/types";
-import { Dispatch, SetStateAction, useEffect, useRef } from "react";
+import { Dispatch, SetStateAction, useEffect, useId, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 
 interface ErrorMessageProps {
@@ -14,6 +14,9 @@ export default function ErrorMessage({
   const nodeRef = useRef<HTMLDivElement>(null);
   const { errorMessage, hasError } = errorData;
   const errorHandlerRef = useRef<NodeJS.Timeout>(null);
+  const headingId = useId();
+  const detailsId = useId();
+  const hintId = useId();
 
   useEffect(() => {
     if (hasError) {
@@ -43,13 +46,20 @@ export default function ErrorMessage({
       <div
         className="bg-black-100 absolute inset-0 flex flex-col items-center justify-center gap-5 rounded-lg opacity-90"
         ref={nodeRef}
-        data-testid="error-overlay"
+        role="alert"
+        aria-labelledby={headingId}
+        aria-describedby={`${detailsId} ${hintId}`}
       >
-        <h3 className="text-white-100 text-center text-xl font-semibold">
+        <h3
+          id={headingId}
+          className="text-white-100 text-center text-xl font-semibold"
+        >
           Coś poszło nie tak...
         </h3>
-        <p className="text-white-100">{`Błąd: ${errorMessage}`}</p>
-        <p className="text-white-100 text-center">
+        <p id={detailsId} className="text-white-100">
+          Błąd: {errorMessage}
+        </p>
+        <p id={hintId} className="text-white-100 text-center">
           Spróbuj ponownie później lub skontaktuj się z nami telefonicznie.
         </p>
       </div>

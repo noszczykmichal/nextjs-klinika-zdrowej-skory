@@ -36,16 +36,14 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./setupTests.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    pool: "vmThreads",
     clearMocks: true,
     coverage: {
       enabled: true,
       provider: "v8",
       reportsDirectory: "coverage",
-      include: ["src/components/**/*.{ts,tsx}"],
-      exclude: [
-        "src/components/**/*.test.{ts,tsx}",
-        "src/components/ui/*.{ts,tsx}",
-      ],
+      include: ["src/{components,hooks,lib,store,utils}/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/components/ui/*.{ts,tsx}"],
     },
   },
 });
