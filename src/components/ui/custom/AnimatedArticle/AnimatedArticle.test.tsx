@@ -53,6 +53,7 @@ const availableTrainings: BasicEntityReference[] = [
 ];
 
 const ENROLL_BUTTON = "Zapisz się na szkolenie";
+const DIALOG_TITLE = "Zapis na szkolenie";
 
 describe("AnimatedArticle component", () => {
   it("renders the article content", () => {
@@ -150,11 +151,13 @@ describe("AnimatedArticle component", () => {
           />,
         );
 
-        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+        expect(
+          screen.queryByRole("dialog", { name: DIALOG_TITLE }),
+        ).not.toBeInTheDocument();
 
         await user.click(screen.getByRole("button", { name: ENROLL_BUTTON }));
 
-        const dialog = screen.getByRole("dialog");
+        const dialog = screen.getByRole("dialog", { name: DIALOG_TITLE });
         const form = within(dialog);
 
         await user.type(form.getByLabelText("Imię"), "Anna");
@@ -182,11 +185,15 @@ describe("AnimatedArticle component", () => {
 
         // Still open while the success message is shown...
         act(() => vi.advanceTimersByTime(4000));
-        expect(screen.getByRole("dialog")).toBeInTheDocument();
+        expect(
+          screen.getByRole("dialog", { name: DIALOG_TITLE }),
+        ).toBeInTheDocument();
 
         // ...and closed once the form has reset.
         act(() => vi.advanceTimersByTime(100));
-        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+        expect(
+          screen.queryByRole("dialog", { name: DIALOG_TITLE }),
+        ).not.toBeInTheDocument();
       });
     });
   });
