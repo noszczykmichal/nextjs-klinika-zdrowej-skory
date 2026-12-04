@@ -195,6 +195,33 @@ describe("AnimatedArticle component", () => {
           screen.queryByRole("dialog", { name: DIALOG_TITLE }),
         ).not.toBeInTheDocument();
       });
+
+      it("lets a visitor close the dialog without enrolling", async () => {
+        const user = userEvent.setup({
+          advanceTimers: vi.advanceTimersByTime,
+        });
+
+        render(
+          <AnimatedArticle
+            articleContent={articleContent}
+            resourceType="training"
+            isDetailPage
+            availableTrainings={availableTrainings}
+          />,
+        );
+
+        await user.click(screen.getByRole("button", { name: ENROLL_BUTTON }));
+        const dialog = screen.getByRole("dialog", { name: DIALOG_TITLE });
+
+        await user.click(
+          within(dialog).getByRole("button", { name: "Zamknij" }),
+        );
+
+        expect(
+          screen.queryByRole("dialog", { name: DIALOG_TITLE }),
+        ).not.toBeInTheDocument();
+        expect(fetch).not.toHaveBeenCalled();
+      });
     });
   });
 });
