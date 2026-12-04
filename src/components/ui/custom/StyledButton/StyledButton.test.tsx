@@ -14,18 +14,16 @@ describe("StyledButton component", () => {
     expect(styledButton).toHaveAttribute("href", testHref);
   });
 
-  it("applies the aria-label when provided", () => {
-    const testAriaLabel = "about link";
-
+  it("passes link attributes such as aria-label through to the link", () => {
     render(
-      <StyledButton href={testHref} ariaLabel={testAriaLabel}>
+      <StyledButton href={testHref} aria-label="about: our clinic">
         {innerText}
       </StyledButton>,
     );
 
-    const styledButton = screen.getByRole("link");
-
-    expect(styledButton).toHaveAttribute("aria-label", testAriaLabel);
+    expect(
+      screen.getByRole("link", { name: "about: our clinic" }),
+    ).toHaveAttribute("href", testHref);
   });
 
   it("uses default wrapper classes when none are provided", () => {
@@ -33,7 +31,7 @@ describe("StyledButton component", () => {
 
     const styledButton = screen.getByRole("link");
 
-    expect(styledButton).toHaveClass("h-[36px] max-w-[100px]");
+    expect(styledButton).toHaveClass("h-9 max-w-25");
   });
 
   it("applies custom wrapper classes when provided", () => {
