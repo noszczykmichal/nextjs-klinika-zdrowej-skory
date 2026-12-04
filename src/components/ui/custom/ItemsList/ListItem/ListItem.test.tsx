@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation";
 
 import ListItem from "@/components/ui/custom/ItemsList/ListItem/ListItem";
 import { urlFor } from "@/utils/clientSideUtils";
-import { ListItemData } from "@/types/types";
+import { mockListItem } from "@/test-utils/mockData";
 
 vi.mock("next/navigation", () => ({
   usePathname: vi.fn(),
@@ -19,23 +19,6 @@ vi.mock("@/utils/clientSideUtils", () => ({
   urlFor: vi.fn(),
 }));
 
-const itemData: ListItemData = {
-  _id: "1",
-  slug: { current: "mezoterapia-iglowa" },
-  category: {
-    title: "Twarz",
-    categorySlug: { current: "twarz" },
-  },
-  title: "Mezoterapia igłowa",
-  summary: "Zabieg nawilżający i odmładzający skórę.",
-  mainImage: {
-    _type: "image",
-    asset: { _ref: "image-1", _type: "reference" },
-  },
-  altForMainImage: "Zabieg mezoterapii",
-  imageData: null,
-};
-
 describe("ListItem component", () => {
   beforeEach(() => {
     vi.mocked(urlFor).mockReturnValue({
@@ -48,7 +31,7 @@ describe("ListItem component", () => {
 
     render(
       <ul>
-        <ListItem itemData={itemData} />
+        <ListItem itemData={mockListItem} />
       </ul>,
     );
 
@@ -74,7 +57,7 @@ describe("ListItem component", () => {
 
     render(
       <ul>
-        <ListItem itemData={itemData} />
+        <ListItem itemData={mockListItem} />
       </ul>,
     );
 
