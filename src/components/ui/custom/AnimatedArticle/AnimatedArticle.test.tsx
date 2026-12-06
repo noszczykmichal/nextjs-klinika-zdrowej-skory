@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PortableTextBlock } from "next-sanity";
 
@@ -120,8 +120,6 @@ describe("AnimatedArticle component", () => {
 
     describe("on a training detail page", () => {
       beforeEach(() => {
-        // The dialog closes on a timer after the success message.
-        vi.useFakeTimers({ shouldAdvanceTime: true });
         vi.stubGlobal(
           "fetch",
           vi.fn().mockResolvedValue({
@@ -138,9 +136,8 @@ describe("AnimatedArticle component", () => {
       });
 
       it("lets a visitor enroll and closes the dialog after the success message", async () => {
-        const user = userEvent.setup({
-          advanceTimers: vi.advanceTimersByTime,
-        });
+        // No pauses between actions, so userEvent never waits on a timer.
+        const user = userEvent.setup({ delay: null });
 
         render(
           <AnimatedArticle
@@ -164,15 +161,35 @@ describe("AnimatedArticle component", () => {
         await user.type(form.getByLabelText("Nazwisko"), "Kowalska");
         await user.type(form.getByLabelText("Email"), "anna@example.com");
         await user.type(form.getByLabelText("Telefon"), "123456789");
-        await user.click(
+        // Open the select and pick the second training with the keyboard.
+        await user.tab();
+        expect(
           form.getByRole("combobox", {
             name: "Wybierz interesujące Cię szkolenie",
           }),
+        ).toHaveFocus();
+        await user.keyboard("{Enter}");
+        await waitFor(() =>
+          expect(
+            screen.getByRole("option", { name: "Szkolenie z mezoterapii" }),
+          ).toHaveFocus(),
         );
-        await user.click(
-          screen.getByRole("option", { name: "Szkolenie z peelingów" }),
+        await user.keyboard("{ArrowDown}");
+        await waitFor(() =>
+          expect(
+            screen.getByRole("option", { name: "Szkolenie z peelingów" }),
+          ).toHaveFocus(),
         );
+        await user.keyboard("{Enter}");
         await user.click(form.getByRole("checkbox"));
+
+        // The dialog closes on timers after a successful submit. Fake them so
+        // the test can step through, but let the clock follow real time so
+        // Testing Library's own short waits still finish.
+        vi.useFakeTimers({
+          toFake: ["setTimeout", "clearTimeout"],
+          shouldAdvanceTime: true,
+        });
         await user.click(form.getByRole("button", { name: "Wyślij" }));
 
         expect(
@@ -197,9 +214,7 @@ describe("AnimatedArticle component", () => {
       });
 
       it("lets a visitor close the dialog without enrolling", async () => {
-        const user = userEvent.setup({
-          advanceTimers: vi.advanceTimersByTime,
-        });
+        const user = userEvent.setup();
 
         render(
           <AnimatedArticle
