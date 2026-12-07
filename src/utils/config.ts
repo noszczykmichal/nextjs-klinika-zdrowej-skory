@@ -10,7 +10,7 @@ import {
 } from "@/types/types";
 
 export const navConfig: NavConfigItem[] = [
-  { id: "o-nas", label: "O nas", href: "/o-nas" },
+  { id: "o-nas", label: "O Nas", href: "/o-nas" },
   {
     id: "zabiegi",
     label: "Zabiegi",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import ONLogo from "@/assets/icons/on-logo.svg";
+import ONLogo from "@/assets/icons/Logo_ON.svg";
 
 interface LogoProps {
   className: string;
