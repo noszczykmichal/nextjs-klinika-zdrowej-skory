@@ -55,6 +55,7 @@ export default function AnimatedArticle({
         />
 
         <AppDialog
+          title="Zapis na szkolenie"
           isTriggerVisible={isActionButtonVisible}
           open={isDialogOpen}
           onOpenChange={setIsDialogOpen}

@@ -1,4 +1,21 @@
-import { PostDetails } from "@/types/types";
+import { ListItemData, PostDetails } from "@/types/types";
+
+export const mockListItem: ListItemData = {
+  _id: "1",
+  slug: { current: "mezoterapia-iglowa" },
+  category: {
+    title: "Twarz",
+    categorySlug: { current: "twarz" },
+  },
+  title: "Mezoterapia igłowa",
+  summary: "Zabieg nawilżający i odmładzający skórę.",
+  mainImage: {
+    _type: "image",
+    asset: { _ref: "image-1", _type: "reference" },
+  },
+  altForMainImage: "Zabieg mezoterapii",
+  imageData: null,
+};
 
 export const mockNavData = {
   treatment: [
