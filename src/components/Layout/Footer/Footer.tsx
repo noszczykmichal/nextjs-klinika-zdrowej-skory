@@ -40,7 +40,7 @@ export default function Footer({ className }: FooterProps) {
               </div>
               <div>
                 <p className="text-xs font-bold">
-                  Olga Noszczyk Klinika Zdrowej Skóry
+                  Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna
                 </p>
                 <p className="text-xs">
                   Radiofrekwencja Mikroigłowa | Icoone | Mezoterapia Igłowa |

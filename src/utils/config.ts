@@ -35,12 +35,12 @@ export const socialIconsConfig: SocialIcon[] = [
   },
   {
     name: "instagram",
-    href: "https://www.instagram.com/klinikazdrowejskory.warszawa",
+    href: "https://www.instagram.com/olganoszczyk.kosmetologia",
     className: "var(--white-100)",
   },
   {
     name: "booksy",
-    href: "https://booksy.com/pl-pl/13989_olga-noszczyk-klinika-zdrowej-skory_medycyna-estetyczna_3_warszawa?do=invite#ba_s=dl_1",
+    href: "https://booksy.com/pl-pl/13989_olga-noszczyk-kosmetologia-estetyczna-i-regeneracyjna_medycyna-estetyczna_3_warszawa#ba_s=seo",
     className: "h-[30px] w-[30px] fill-[var(--white-100)]",
   },
 ];
@@ -49,7 +49,7 @@ export const homePageArticleContent: HeroArticleData[] = [
   {
     id: 1,
     paragraphContent:
-      "Nazywam się Olga Noszczyk i z pełnym zaangażowaniem prowadzę Klinikę Zdrowej Skóry w Warszawie – miejsce, które powstało z miłości do kosmetologii i troski o drugiego człowieka. Każdy, kto przekracza próg mojej kliniki, może liczyć na pełną uwagę, indywidualne podejście i zabiegi dopasowane nie tylko do potrzeb skóry, ale i stylu życia. W swoją pracę wkładam całe serce – wierzę, że tylko wtedy efekty są prawdziwie trwałe i piękne.",
+      "Nazywam się Olga Noszczyk i z pełnym zaangażowaniem prowadzę gabinet Kosmetologii Estetycznej i Regeneracyjnej w Warszawie – miejsce, które powstało z miłości do kosmetologii i troski o drugiego człowieka. Każdy, kto przekracza próg mojego gabinetu, może liczyć na pełną uwagę, indywidualne podejście i zabiegi dopasowane nie tylko do potrzeb skóry, ale i stylu życia. W swoją pracę wkładam całe serce – wierzę, że tylko wtedy efekty są prawdziwie trwałe i piękne.",
   },
   {
     id: 2,
@@ -67,7 +67,7 @@ export const aboutUsArticleContent: HeroArticleData[] = [
   {
     id: 1,
     paragraphContent:
-      "Olga Noszczyk to doświadczona kosmetolog i szkoleniowiec, założycielka Kliniki Zdrowej Skóry w Warszawie oraz Mazowieckiego Centrum Szkoleniowego. Specjalizuje się w kosmetologii holistycznej, estetycznej i hi-tech, łącząc wiedzę medyczną z nowoczesną technologią oraz indywidualnym podejściem do każdej osoby.",
+      "Olga Noszczyk to doświadczona kosmetolog i szkoleniowiec. W Warszawie prowadzi gabinet kosmetologii estetycznej i regeneracyjnej, jest też założycielką Mazowieckiego Centrum Szkoleniowego. Specjalizuje się w kosmetologii holistycznej i hi-tech, łącząc wiedzę medyczną z nowoczesną technologią oraz indywidualnym podejściem do każdej osoby.",
   },
   {
     id: 2,

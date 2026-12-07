@@ -24,7 +24,7 @@ export function BreadcrumbWrapper({ routesData = [] }: BreadcrumbWrapperProps) {
       <BreadcrumbList className="breadcrumb-list__post-page">
         <BreadcrumbItem>
           <BreadcrumbLink href="/" className="whitespace-nowrap">
-            Klinika
+            Strona główna
           </BreadcrumbLink>
         </BreadcrumbItem>
         {routesData.length === 0 && (
