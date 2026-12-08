@@ -3,7 +3,7 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
     name: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
-    image: "https://www.olganoszczyk.pl/social-card-2026.jpg",
+    image: "https://www.olganoszczyk.pl/social-card.jpg",
     url: "https://www.olganoszczyk.pl",
     telephone: "+48 508 832 553",
     address: {
