@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     siteName: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
     images: [
       {
-        url: "/social_card.jpg",
-        width: 1280,
-        height: 1023,
+        url: "/social-card-2026.jpg",
+        width: 1200,
+        height: 630,
         alt: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna. Kosmetolog w białym fartuchu kosmetycznym, opierająca dłonie na podręcznikach „Skuteczna stymulacja tkankowa”, w tle monstery.",
       },
     ],
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna",
     description:
       "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.",
-    images: ["/social_card.jpg"],
+    images: ["/social-card-2026.jpg"],
   },
 };
 
