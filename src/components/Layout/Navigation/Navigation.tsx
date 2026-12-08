@@ -58,7 +58,7 @@ export default function Navigation({ navData }: NavigationProps) {
     <UIContextProvider>
       <header className={clsx("px-2.5 md:px-10.5", attachedClasses)}>
         <div className="mx-auto flex w-full max-w-325 items-center justify-between py-5">
-          <Logo className="h-10 w-full fill-(--gray-100)" />
+          <Logo className="h-10 w-full" />
           <NavigationItems
             navData={navData}
             listClasses="hidden h-full gap-0 lg:flex"

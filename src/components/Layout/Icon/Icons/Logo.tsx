@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import ONLogo from "@/assets/icons/Logo_ON.svg";
+import ONLogo from "@/assets/icons/logo-2lines.svg";
 
 interface LogoProps {
   className: string;
@@ -8,7 +8,11 @@ interface LogoProps {
 
 export default function Logo({ className }: LogoProps) {
   return (
-    <Link href="/" aria-label="Przejdź do strony głównej">
+    <Link
+      href="/"
+      aria-label="Przejdź do strony głównej"
+      className="text-(--gray-100)"
+    >
       <ONLogo className={className} />
     </Link>
   );
