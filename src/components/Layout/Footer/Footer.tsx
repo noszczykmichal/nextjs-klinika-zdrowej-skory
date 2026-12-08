@@ -1,10 +1,10 @@
-import clsx from "clsx";
 import Link from "next/link";
 
 import Icon from "@/components/Layout/Icon/Icon";
 import Logo from "@/components/Layout/Icon/Icons/Logo";
 import { socialIconsConfig } from "@/utils/config";
 import ContactForm from "@/components/Layout/Footer/ContactForm/ContactForm";
+import { cn } from "@/lib/utils";
 
 const underlineOnHoverLinkClasses =
   "before:bg-white-100 active:text-white-100 hover:text-white-100 relative duration-300 before:absolute before:-bottom-1.25 before:h-px before:w-0 before:transition-all before:duration-300 before:content-[''] hover:transition-all hover:before:w-full active:transition-all active:before:w-full";
@@ -16,7 +16,7 @@ interface FooterProps {
 export default function Footer({ className }: FooterProps) {
   return (
     <footer
-      className={clsx(
+      className={cn(
         "text-white-100 w-full px-6.25 text-[15px] leading-6.5 [--focus-ring-color:var(--white-100)] md:px-11",
         className,
       )}
@@ -27,7 +27,7 @@ export default function Footer({ className }: FooterProps) {
         <div className="flex w-full flex-col gap-10 sm:flex-row sm:gap-12.5 lg:gap-20">
           <div className="flex max-w-132.5 flex-col gap-10 sm:w-1/2 lg:flex-row">
             <div className="flex max-w-70 flex-col justify-center gap-8 lg:w-1/2">
-              <Logo className="fill-white-100 h-11.25" />
+              <Logo className="text-white-100 h-11.25" />
               <div className="flex items-center gap-8.25">
                 {socialIconsConfig.map((element) => (
                   <Icon
@@ -40,7 +40,7 @@ export default function Footer({ className }: FooterProps) {
               </div>
               <div>
                 <p className="text-xs font-bold">
-                  Olga Noszczyk Klinika Zdrowej Skóry
+                  Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna
                 </p>
                 <p className="text-xs">
                   Radiofrekwencja Mikroigłowa | Icoone | Mezoterapia Igłowa |

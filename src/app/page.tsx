@@ -17,7 +17,7 @@ export default function HomePage() {
     <LayoutWrapper>
       <MainBanner headerText="Poznaj Nas bliżej" />
       <HeroArticle
-        headerText="Klinika Zdrowej Skóry – miejsce tworzone z pasją i sercem"
+        headerText="Miejsce tworzone z pasją i sercem"
         articleContent={homePageArticleContent}
       />
       <FeaturedPostsArticle />

@@ -6,11 +6,13 @@ import { HeroArticleData } from "@/types/types";
 
 interface HeroArticleProps {
   headerText: string;
+  subheaderText?: string;
   articleContent: HeroArticleData[];
 }
 
 export default function HeroArticle({
   headerText,
+  subheaderText,
   articleContent,
 }: HeroArticleProps) {
   const content = articleContent.map((el, index) => (
@@ -33,14 +35,22 @@ export default function HeroArticle({
         easing="cubic-bezier(0.645, 0.045, 0.355, 1)"
       >
         <div className="flex flex-col gap-x-12.5 lg:flex-row">
-          <h2
-            style={{
-              fontSize: "var(--font-size-heading)",
-            }}
-            className="text-center font-extralight whitespace-break-spaces lg:w-[50%] lg:text-left"
-          >
-            {headerText}
-          </h2>
+          <div className="whitespace-break-spaces lg:w-[50%]">
+            <h2
+              style={{
+                fontSize: "var(--font-size-heading)",
+              }}
+              className="text-center font-extralight lg:text-left"
+            >
+              {headerText}
+            </h2>
+            {subheaderText && (
+              <p className="mt-2 text-[clamp(1.25rem,2vw,1.5rem)] font-light">
+                {subheaderText}
+              </p>
+            )}
+          </div>
+
           <div className="pt-6.5 text-justify text-[17px] lg:w-[50%] lg:pt-0">
             {content}
           </div>

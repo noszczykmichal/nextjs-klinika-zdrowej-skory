@@ -23,7 +23,8 @@ export default function AboutUs() {
         customAlt="Olga Noszczyk w białym fartuchu medycznym z czarnymi guzikami uśmiecha się, opierając podbródek na dłoni, na jednolitym jasnym tle."
       />
       <HeroArticle
-        headerText="Olga Noszczyk - Ekspert któremu możesz zaufać"
+        headerText="Olga Noszczyk"
+        subheaderText="Ekspert, któremu możesz zaufać"
         articleContent={aboutUsArticleContent}
       />
     </LayoutWrapper>

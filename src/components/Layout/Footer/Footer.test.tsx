@@ -1,7 +1,7 @@
 // SVGR isn't applied under Vitest, so the logo SVG has to be stubbed as a component
-vi.mock("@/assets/icons/on-logo.svg", () => ({
+vi.mock("@/assets/icons/logo-2lines.svg", () => ({
   __esModule: true,
-  default: () => <svg data-testid="logo-svg" />,
+  default: () => <svg data-testid="logo-2lines.svg" />,
 }));
 
 vi.mock("@/components/Layout/Footer/ContactForm/ContactForm", () => ({
