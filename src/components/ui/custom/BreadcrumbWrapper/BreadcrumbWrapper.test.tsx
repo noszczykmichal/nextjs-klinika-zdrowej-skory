@@ -22,7 +22,7 @@ describe("BreadcrumbWrapper component", () => {
     });
 
     expect(
-      within(breadcrumb).getByRole("link", { name: "Klinika" }),
+      within(breadcrumb).getByRole("link", { name: "Strona główna" }),
     ).toHaveAttribute("href", "/");
   });
 
@@ -84,7 +84,7 @@ describe("BreadcrumbWrapper component", () => {
     });
 
     expect(
-      within(breadcrumb).getByRole("link", { name: "Klinika" }),
+      within(breadcrumb).getByRole("link", { name: "Strona główna" }),
     ).toBeVisible();
     expect(breadcrumb.querySelector('[aria-current="page"]')).toBeNull();
     expect(countSeparators(breadcrumb)).toBe(1);
