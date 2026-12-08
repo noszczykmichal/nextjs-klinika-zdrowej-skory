@@ -6,7 +6,7 @@ import { HeroArticleData } from "@/types/types";
 
 interface HeroArticleProps {
   headerText: string;
-  subheaderText: string;
+  subheaderText?: string;
   articleContent: HeroArticleData[];
 }
 
@@ -44,9 +44,11 @@ export default function HeroArticle({
             >
               {headerText}
             </h2>
-            <p className="mt-2 text-[clamp(1.25rem,2vw,1.5rem)] font-light">
-              {subheaderText}
-            </p>
+            {subheaderText && (
+              <p className="mt-2 text-[clamp(1.25rem,2vw,1.5rem)] font-light">
+                {subheaderText}
+              </p>
+            )}
           </div>
 
           <div className="pt-6.5 text-justify text-[17px] lg:w-[50%] lg:pt-0">
