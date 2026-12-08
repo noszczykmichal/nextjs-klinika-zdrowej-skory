@@ -22,24 +22,24 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Klinika Zdrowej Skóry — Kosmetologia Estetyczna Warszawa",
-    template: "%s Warszawa Wawer i Praga Południe | Klinika Zdrowej Skóry",
+    default: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna Warszawa",
+    template: "%s Warszawa Wawer i Praga Południe | Olga Noszczyk",
   },
   description:
-    "Klinika Zdrowej Skóry w Warszawie — kosmetologia holistyczna, estetyczna i hi-tech. Zabiegi na twarz, mezoterapia igłowa, stymulatory tkankowe, powiększanie ust.",
+    "Gabinet kosmetologii estetycznej i regeneracyjnej Olgi Noszczyk w Warszawie. Kosmetologia holistyczna i hi-tech: zabiegi na twarz, mezoterapia igłowa, stymulatory tkankowe.",
 
   openGraph: {
-    title: "Klinika Zdrowej Skóry",
+    title: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna",
     description:
-      "Klinika Zdrowej Skóry to wyjątkowe miejsce stworzone z pasji do piękna.",
+      "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.",
     url: "https://www.olganoszczyk.pl/",
-    siteName: "Klinika Zdrowej Skóry",
+    siteName: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
     images: [
       {
         url: "/social_card.jpg",
         width: 1280,
         height: 1023,
-        alt: "Klinika Zdrowej Skóry – Twoje miejsce piękna",
+        alt: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna. Kosmetolog w białym fartuchu kosmetycznym, opierająca dłonie na podręcznikach „Skuteczna stymulacja tkankowa”, w tle monstery.",
       },
     ],
     locale: "pl_PL",
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Klinika Zdrowej Skóry",
+    title: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna",
     description:
-      "Klinika Zdrowej Skóry to wyjątkowe miejsce stworzone z pasji do piękna.",
+      "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.",
     images: ["/social_card.jpg"],
   },
 };
@@ -68,11 +68,11 @@ export default async function RootLayout({
         <link rel="me" href="https://www.facebook.com/OlgaNoszczykKlinika" />
         <link
           rel="me"
-          href="https://www.instagram.com/klinikazdrowejskory.warszawa"
+          href="https://www.instagram.com/olganoszczyk.kosmetologia/"
         />
         <link
           rel="me"
-          href="https://booksy.com/pl-pl/13989_olga-noszczyk-klinika-zdrowej-skory_medycyna-estetyczna_3_warszawa"
+          href="https://booksy.com/pl-pl/13989_olga-noszczyk-kosmetologia-estetyczna-i-regeneracyjna_medycyna-estetyczna_3_warszawa"
         />
         <StructuredData />
         <Navigation navData={navData} />

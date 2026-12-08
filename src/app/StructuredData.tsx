@@ -2,7 +2,7 @@ export default function StructuredData() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
-    name: "Klinika Zdrowej Skóry",
+    name: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
     image: "https://www.olganoszczyk.pl/social_card.jpg",
     url: "https://www.olganoszczyk.pl",
     telephone: "+48 508 832 553",
@@ -34,8 +34,8 @@ export default function StructuredData() {
     ],
     sameAs: [
       "https://www.facebook.com/OlgaNoszczykKlinika",
-      "https://www.instagram.com/klinikazdrowejskory.warszawa",
-      "https://booksy.com/pl-pl/13989_olga-noszczyk-klinika-zdrowej-skory_medycyna-estetyczna_3_warszawa",
+      "https://www.instagram.com/olganoszczyk.kosmetologia/",
+      "https://booksy.com/pl-pl/13989_olga-noszczyk-kosmetologia-estetyczna-i-regeneracyjna_medycyna-estetyczna_3_warszawa",
     ],
   };
 
