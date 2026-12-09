@@ -38,16 +38,17 @@ const embla = vi.hoisted(() => {
     },
   };
 
+  // Like Embla, emit the event first and update isPlaying() after it.
   const autoplay = {
     isPlaying: () => state.playing,
     play: vi.fn(() => {
+      if (!state.playing) emit("autoplay:play");
       state.playing = true;
-      emit("autoplay:play");
     }),
     stop: vi.fn(() => {
       if (!state.playing) return;
-      state.playing = false;
       emit("autoplay:stop");
+      state.playing = false;
     }),
   };
 
