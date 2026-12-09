@@ -33,7 +33,7 @@ export default function StructuredData() {
       },
     ],
     sameAs: [
-      "https://www.facebook.com/OlgaNoszczykKlinika",
+      "https://www.facebook.com/OlgaNoszczykKosmetologia",
       "https://www.instagram.com/olganoszczyk.kosmetologia/",
       "https://booksy.com/pl-pl/13989_olga-noszczyk-kosmetologia-estetyczna-i-regeneracyjna_medycyna-estetyczna_3_warszawa",
     ],

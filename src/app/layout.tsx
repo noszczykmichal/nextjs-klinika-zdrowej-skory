@@ -65,7 +65,10 @@ export default async function RootLayout({
   return (
     <html lang="pl" style={{ scrollBehavior: "auto" }}>
       <body className={`${montserrat.className} antialiased`}>
-        <link rel="me" href="https://www.facebook.com/OlgaNoszczykKlinika" />
+        <link
+          rel="me"
+          href="https://www.facebook.com/OlgaNoszczykKosmetologia"
+        />
         <link
           rel="me"
           href="https://www.instagram.com/olganoszczyk.kosmetologia/"

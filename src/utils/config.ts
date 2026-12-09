@@ -30,7 +30,7 @@ export const navConfig: NavConfigItem[] = [
 export const socialIconsConfig: SocialIcon[] = [
   {
     name: "facebook",
-    href: "https://www.facebook.com/OlgaNoszczykKlinika",
+    href: "https://www.facebook.com/OlgaNoszczykKosmetologia",
     className: "var(--white-100)",
   },
   {
