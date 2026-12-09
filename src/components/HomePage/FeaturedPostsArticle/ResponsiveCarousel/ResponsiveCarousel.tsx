@@ -8,7 +8,7 @@ import { Carousel, type CarouselApi } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import { ListItemData } from "@/types/types";
 import FeaturedPostsList from "@/components/HomePage/FeaturedPostsArticle/ResponsiveCarousel/FeaturedPostsList/FeaturedPostsList";
-import { useCarouselSnaps } from "@/hooks/useCarouselSnaps";
+import { useCarouselSnaps } from "@/hooks/useCarouselSnaps/useCarouselSnaps";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
