@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { Pause, Play } from "lucide-react";
 
@@ -30,28 +30,29 @@ export function ResponsiveCarousel({ posts }: ResponsiveCarouselProps) {
   const { count, current } = useCarouselSnaps(api);
 
   // Swiping, focusing a slide or using the controls stops autoplay through
-  // Embla's own events; the pause button follows them.
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      if (!api) return () => {};
+  // Embla's own events; the pause button follows them. The state comes from
+  // the event itself: Embla emits it before isPlaying() changes.
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!api) return;
+    const onPlay = () => setIsPlaying(true);
+    const onStop = () => setIsPlaying(false);
+    // After a re-init the plugin has settled, so isPlaying() is accurate.
+    const onReInit = () => setIsPlaying(autoplay.isPlaying());
+
+    onReInit();
+    api
+      .on("autoplay:play", onPlay)
+      .on("autoplay:stop", onStop)
+      .on("reInit", onReInit);
+    return () => {
       api
-        .on("autoplay:play", onChange)
-        .on("autoplay:stop", onChange)
-        .on("reInit", onChange);
-      return () => {
-        api
-          .off("autoplay:play", onChange)
-          .off("autoplay:stop", onChange)
-          .off("reInit", onChange);
-      };
-    },
-    [api],
-  );
-  const isPlaying = useSyncExternalStore(
-    subscribe,
-    () => autoplay.isPlaying(),
-    () => true,
-  );
+        .off("autoplay:play", onPlay)
+        .off("autoplay:stop", onStop)
+        .off("reInit", onReInit);
+    };
+  }, [api, autoplay]);
 
   const togglePlay = () => {
     if (isPlaying) {
