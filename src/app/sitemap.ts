@@ -3,20 +3,22 @@ import { MetadataRoute } from "next";
 import {
   getResourcesSiteMapData,
   getCategoriesSitemapData,
-  getPostsSiteMapData,
-  getPostCategoriesSitemapData,
 } from "@/utils/sitemapHelpers";
 import { SitemapResourceEntry, SitemapCategoryEntry } from "@/types/types";
 
 const BASE_URL = "https://www.olganoszczyk.pl";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { treatment: treatments, training: trainings } =
-    await getResourcesSiteMapData();
-  const { treatment: treatmentCategories, training: trainingCategories } =
-    await getCategoriesSitemapData();
-  const posts = await getPostsSiteMapData();
-  const postCategories = await getPostCategoriesSitemapData();
+  const {
+    treatment: treatments,
+    training: trainings,
+    post: posts,
+  } = await getResourcesSiteMapData();
+  const {
+    treatment: treatmentCategories,
+    training: trainingCategories,
+    post: postCategories,
+  } = await getCategoriesSitemapData();
 
   function latest(dates: (string | undefined)[]) {
     const times = dates.filter(Boolean).map((d) => new Date(d!).getTime());

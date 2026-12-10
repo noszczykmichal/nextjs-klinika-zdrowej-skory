@@ -8,7 +8,7 @@ import { getPostsByCategory } from "@/utils/sanityPageData";
 
 export async function generateStaticParams() {
   return client.fetch<{ postCategory: string }[]>(`
-    *[_type == "category" && defined(categorySlug.current)]{
+    *[_type == "postCategory" && defined(categorySlug.current)]{
       "postCategory": categorySlug.current
     }
   `);

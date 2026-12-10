@@ -9,9 +9,9 @@ import { categoryGuard } from "@/utils/clientSideUtils";
 
 export async function generateStaticParams() {
   return client.fetch<{ postCategory: string; post: string }[]>(`
-    *[_type == "post" && defined(slug.current)]{
-      "post": slug.current,
-      "postCategory": category->categorySlug.current
+    *[_type == "post" && defined(postSlug.current)]{
+      "post": postSlug.current,
+      "postCategory": postCategory->categorySlug.current
     }
   `);
 }
