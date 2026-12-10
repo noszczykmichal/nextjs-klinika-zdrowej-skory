@@ -189,7 +189,7 @@ async function getPostsByCategory({
 }): Promise<PostDetails[]> {
   const POSTS_BY_CATEGORY_QUERY = `*[
   _type == "post"
-  && category->categorySlug.current==$postCategorySlug]|order(publishedAt desc)[0...12]{_id, altForMainImage, title, slug, mainImage, summary, category->{title, categorySlug}}`;
+  && postCategory->categorySlug.current==$postCategorySlug]|order(publishedAt desc)[0...12]{_id, altForMainImage, title, slug, mainImage, summary, "category": postCategory->{title, categorySlug}}`;
 
   const posts = await client.fetch<PostDetails[]>(
     POSTS_BY_CATEGORY_QUERY,
@@ -221,7 +221,7 @@ const getSinglePostData = cache(async ({ post }: { post: string }) => {
       }
     }
   },
-  category->{title, categorySlug},
+  "category": postCategory->{title, categorySlug},
   treatment->{treatmentSlug, treatmentCategory->{categorySlug}},
   treatmentCategory->{categorySlug}
 }[0]`;
@@ -247,7 +247,7 @@ async function getAllPostData() {
   const POSTS_QUERY = `*[
   _type == "post"
   && defined(slug.current)
-]|order(publishedAt desc)[0...12]{_id, altForMainImage, title, slug, mainImage, summary, category->{title, categorySlug}}`;
+]|order(publishedAt desc)[0...12]{_id, altForMainImage, title, slug, mainImage, summary, "category": postCategory->{title, categorySlug}}`;
 
   const posts = await client.fetch<ListItemData[]>(POSTS_QUERY, {}, options);
 

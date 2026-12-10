@@ -11,7 +11,7 @@ export async function generateStaticParams() {
   return client.fetch<{ postCategory: string; post: string }[]>(`
     *[_type == "post" && defined(slug.current)]{
       "post": slug.current,
-      "postCategory": category->categorySlug.current
+      "postCategory": postCategory->categorySlug.current
     }
   `);
 }

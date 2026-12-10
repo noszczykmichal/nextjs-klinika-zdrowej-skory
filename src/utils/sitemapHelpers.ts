@@ -53,7 +53,7 @@ async function getCategoriesSitemapData() {
 
 async function getPostsSiteMapData() {
   const RESOURCE_QUERY = `*[_type == "post" && defined(slug.current)]{
-        "categorySlug": category->categorySlug.current,
+        "categorySlug": postCategory->categorySlug.current,
       "slug": slug.current,
       _updatedAt
     }`;
@@ -65,7 +65,7 @@ async function getPostsSiteMapData() {
 }
 
 async function getPostCategoriesSitemapData() {
-  const CATEGORY_QUERY = `*[_type == "category" && defined(categorySlug.current)]{
+  const CATEGORY_QUERY = `*[_type == "postCategory" && defined(categorySlug.current)]{
       "slug": categorySlug.current,
       _updatedAt
     }`;
