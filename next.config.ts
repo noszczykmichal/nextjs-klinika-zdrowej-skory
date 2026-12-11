@@ -5,6 +5,11 @@ import withPlaiceholder from "@plaiceholder/next";
 /* webpack config from https://react-svgr.com/docs/next/ */
 
 const nextConfig: NextConfig = {
+  // Don't generate AGENTS.md during `next dev`; agent instructions live in CLAUDE.md
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     remotePatterns: [
       {
