@@ -1,6 +1,6 @@
 import type { HTMLInputTypeAttribute, SetStateAction, Dispatch } from "react";
 
-import type { PortableTextBlock } from "@portabletext/types";
+import type { PortableTextBlock } from "next-sanity";
 import { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 export type IconVariants = "facebook" | "instagram" | "booksy";
