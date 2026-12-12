@@ -40,8 +40,12 @@ export async function generateMetadata({
   const categoryTitle = items[0]?.category.title;
 
   return {
-    ...(page > 1 &&
-      categoryTitle && { title: `${categoryTitle} – strona ${page}` }),
+    title: {
+      absolute:
+        page === 1
+          ? `${categoryTitle} - blog o kosmetologii | Olga Noszczyk`
+          : `${categoryTitle} - blog o kosmetologii – strona ${page} | Olga Noszczyk`,
+    },
     alternates: {
       canonical: getPageHref(`/blog/${postCategory}`, page),
     },

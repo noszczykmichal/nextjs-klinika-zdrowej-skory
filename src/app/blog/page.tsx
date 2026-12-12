@@ -25,9 +25,20 @@ export async function generateMetadata({
   const page = parsePageParam(await getPageParam(searchParams));
 
   return {
-    ...(page > 1 && { title: `Blog – strona ${page}` }),
     alternates: {
       canonical: getPageHref(BLOG_PATH, page),
+    },
+    title: {
+      absolute:
+        page === 1
+          ? "Blog o kosmetologii estetycznej i regeneracyjnej | Olga Noszczyk"
+          : `Blog o kosmetologii estetycznej i regeneracyjnej – strona ${page} | Olga Noszczyk`,
+    },
+    description:
+      "Porady i nowości z gabinetu Olgi Noszczyk: pielęgnacja skóry, zabiegi na twarz, nowe technologie w kosmetologii estetycznej i regeneracyjnej.",
+    openGraph: {
+      title: "Blog o kosmetologii estetycznej i regeneracyjnej | Olga Noszczyk",
+      url: "/blog",
     },
   };
 }
