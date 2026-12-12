@@ -1,18 +1,57 @@
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
+
 import LayoutWrapper from "@/components/Layout/LayoutWrapper/LayoutWrapper";
 import MainBanner from "@/components/HomePage/MainBanner/MainBanner";
 import ItemsList from "@/components/ui/custom/ItemsList/ItemsList";
+import PostsPagination from "@/components/ui/custom/PostsPagination/PostsPagination";
 import blogPhoto from "@/assets/blog.jpg";
-import { getAllPostData } from "@/utils/sanityPageData";
+import { getPaginatedPosts } from "@/utils/sanityPageData";
+import {
+  getPageHref,
+  getPageParam,
+  PageSearchParams,
+  parsePageParam,
+  resolvePage,
+} from "@/utils/pagination";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/blog",
-  },
-};
+const BLOG_PATH = "/blog";
 
-export default async function BlogPage() {
-  const posts = await getAllPostData();
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: PageSearchParams;
+}): Promise<Metadata> {
+  const page = parsePageParam(await getPageParam(searchParams));
+
+  return {
+    ...(page > 1 && { title: `Blog – strona ${page}` }),
+    alternates: {
+      canonical: getPageHref(BLOG_PATH, page),
+    },
+  };
+}
+
+export default async function BlogPage({
+  searchParams,
+}: {
+  searchParams: PageSearchParams;
+}) {
+  const pageParam = await getPageParam(searchParams);
+
+  const { items, totalPages } = await getPaginatedPosts(
+    parsePageParam(pageParam),
+  );
+
+  const { page, redirectTo } = resolvePage({
+    basePath: BLOG_PATH,
+    pageParam,
+    totalPages,
+  });
+
+  if (redirectTo) {
+    redirect(redirectTo);
+  }
 
   const routesData = [
     {
@@ -27,7 +66,12 @@ export default async function BlogPage() {
         customImage={blogPhoto}
         customAlt="Olga Noszczyk w białym fartuchu medycznym przegląda atlas anatomii klinicznej twarzy z ilustracją struktur anatomicznych, w tle widoczne podręczniki medyczne na regale."
       />
-      <ItemsList listItemsData={posts} />
+      <ItemsList listItemsData={items} />
+      <PostsPagination
+        currentPage={page}
+        totalPages={totalPages}
+        basePath={BLOG_PATH}
+      />
     </LayoutWrapper>
   );
 }

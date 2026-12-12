@@ -79,6 +79,11 @@ jobs:
           # https://docs.cypress.io/guides/cloud/projects#Set-up-a-project-to-record
           record: true
         env:
+          # Read by the app at runtime (`npm run start` above), not at build
+          # time; a small page size gives blog-pagination.cy.ts several pages
+          # to click through. Only this CI server uses it — production on
+          # Vercel doesn't set it and keeps the default of 10.
+          POSTS_PER_PAGE: "3"
           # For recording and parallelization to work you must set your CYPRESS_RECORD_KEY
           # in GitHub repo → Settings → Secrets → Actions
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}

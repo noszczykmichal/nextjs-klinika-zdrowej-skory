@@ -1,10 +1,24 @@
+import { Metadata } from "next";
 import { client } from "@/sanity/client";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import LayoutWrapper from "@/components/Layout/LayoutWrapper/LayoutWrapper";
 import MainBanner from "@/components/HomePage/MainBanner/MainBanner";
 import ItemsList from "@/components/ui/custom/ItemsList/ItemsList";
-import { getPostsByCategory } from "@/utils/sanityPageData";
+import PostsPagination from "@/components/ui/custom/PostsPagination/PostsPagination";
+import { getPaginatedPosts } from "@/utils/sanityPageData";
+import {
+  getPageHref,
+  getPageParam,
+  PageSearchParams,
+  parsePageParam,
+  resolvePage,
+} from "@/utils/pagination";
+
+type CategoryPageProps = {
+  params: Promise<{ postCategory: string }>;
+  searchParams: PageSearchParams;
+};
 
 export async function generateStaticParams() {
   return client.fetch<{ postCategory: string }[]>(`
@@ -14,20 +28,55 @@ export async function generateStaticParams() {
   `);
 }
 
+export async function generateMetadata({
+  params,
+  searchParams,
+}: CategoryPageProps): Promise<Metadata> {
+  const { postCategory } = await params;
+  const page = parsePageParam(await getPageParam(searchParams));
+
+  // same arguments as in the page component, so React cache() dedupes it
+  const { items } = await getPaginatedPosts(page, postCategory);
+  const categoryTitle = items[0]?.category.title;
+
+  return {
+    ...(page > 1 &&
+      categoryTitle && { title: `${categoryTitle} – strona ${page}` }),
+    alternates: {
+      canonical: getPageHref(`/blog/${postCategory}`, page),
+    },
+  };
+}
+
 export default async function CategoryPage({
   params,
-}: {
-  params: Promise<{ postCategory: string }>;
-}) {
+  searchParams,
+}: CategoryPageProps) {
   const { postCategory } = await params;
+  const pageParam = await getPageParam(searchParams);
+  const basePath = `/blog/${postCategory}`;
 
-  const posts = await getPostsByCategory({ postCategorySlug: postCategory });
+  const { items, totalPages } = await getPaginatedPosts(
+    parsePageParam(pageParam),
+    postCategory,
+  );
 
-  if (posts.length === 0) {
-    return notFound();
+  // unknown category or a category without posts
+  if (totalPages === 0) {
+    notFound();
   }
 
-  const { title: categoryTitle } = posts[0].category;
+  const { page, redirectTo } = resolvePage({
+    basePath,
+    pageParam,
+    totalPages,
+  });
+
+  if (redirectTo) {
+    redirect(redirectTo);
+  }
+
+  const { title: categoryTitle } = items[0].category;
 
   const routesData = [
     {
@@ -40,7 +89,12 @@ export default async function CategoryPage({
   return (
     <LayoutWrapper breadcrumbData={routesData}>
       <MainBanner headerText={`Kategoria: ${categoryTitle}`} />
-      <ItemsList listItemsData={posts} />
+      <ItemsList listItemsData={items} />
+      <PostsPagination
+        currentPage={page}
+        totalPages={totalPages}
+        basePath={basePath}
+      />
     </LayoutWrapper>
   );
 }
