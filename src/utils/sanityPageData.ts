@@ -182,24 +182,6 @@ async function getAllTrainings() {
   }
 }
 
-async function getPostsByCategory({
-  postCategorySlug,
-}: {
-  postCategorySlug: string;
-}): Promise<PostDetails[]> {
-  const POSTS_BY_CATEGORY_QUERY = `*[
-  _type == "post"
-  && postCategory->categorySlug.current==$postCategorySlug]|order(publishedAt desc)[0...12]{_id, altForMainImage, title, "slug": postSlug, mainImage, summary, "category": postCategory->{title, categorySlug}}`;
-
-  const posts = await client.fetch<PostDetails[]>(
-    POSTS_BY_CATEGORY_QUERY,
-    { postCategorySlug },
-    options,
-  );
-
-  return posts;
-}
-
 const getSinglePostData = cache(async ({ post }: { post: string }) => {
   const POST_QUERY = `*[_type == "post" && postSlug.current == $post]{
   altForMainImage,
@@ -242,21 +224,63 @@ const getSinglePostData = cache(async ({ post }: { post: string }) => {
   return { postData, imageData };
 });
 
-/** fetches all posts data for page /blog */
-async function getAllPostData() {
-  const POSTS_QUERY = `*[
-  _type == "post"
+const DEFAULT_POSTS_PER_PAGE = 10;
+const postsPerPageFromEnv = Number(process.env.POSTS_PER_PAGE);
+
+/**
+ * posts on one /blog list page; the POSTS_PER_PAGE env var (server-side,
+ * read at runtime) lowers it for e2e tests so there are several pages to
+ * click through; anything that isn't a positive integer falls back to 10
+ */
+const POSTS_PER_PAGE =
+  Number.isInteger(postsPerPageFromEnv) && postsPerPageFromEnv >= 1
+    ? postsPerPageFromEnv
+    : DEFAULT_POSTS_PER_PAGE;
+
+/**
+ * fetches one page of posts (newest first) for /blog and /blog/[postCategory];
+ * args are primitives so React `cache()` can dedupe calls between
+ * generateMetadata and the page component
+ */
+const getPaginatedPosts = cache(
+  async (
+    page: number,
+    categorySlug?: string,
+  ): Promise<{
+    items: ListItemData[];
+    total: number;
+    totalPages: number;
+  }> => {
+    const start = (page - 1) * POSTS_PER_PAGE;
+    const end = start + POSTS_PER_PAGE;
+
+    const POSTS_FILTER = `_type == "post"
   && defined(postSlug.current)
-]|order(publishedAt desc)[0...12]{_id, altForMainImage, title, "slug": postSlug, mainImage, summary, "category": postCategory->{title, categorySlug}}`;
+  && (!defined($categorySlug) || postCategory->categorySlug.current == $categorySlug)`;
 
-  const posts = await client.fetch<ListItemData[]>(POSTS_QUERY, {}, options);
+    // `_id desc` is a tie-breaker so posts with equal publishedAt keep
+    // a stable position across pages
+    const PAGINATED_POSTS_QUERY = `{
+  "items": *[${POSTS_FILTER}]|order(publishedAt desc, _id desc)[$start...$end]{_id, altForMainImage, title, "slug": postSlug, mainImage, summary, "category": postCategory->{title, categorySlug}},
+  "total": count(*[${POSTS_FILTER}])
+}`;
 
-  if (!posts || posts.length === 0) {
-    return null;
-  }
+    const { items, total } = await client.fetch<{
+      items: ListItemData[];
+      total: number;
+    }>(
+      PAGINATED_POSTS_QUERY,
+      { start, end, categorySlug: categorySlug ?? null },
+      options,
+    );
 
-  return posts;
-}
+    return {
+      items: items ?? [],
+      total,
+      totalPages: Math.ceil(total / POSTS_PER_PAGE),
+    };
+  },
+);
 
 async function getPrivacyPolicyPageData() {
   const PRIVACY_POLICY_QUERY = `*[_type == "privacyPolicy"]{policyContent}[0]`;
@@ -282,8 +306,8 @@ export {
   getAllResources,
   getAllTrainings,
   getCategoryResources,
-  getPostsByCategory,
   getSinglePostData,
-  getAllPostData,
+  getPaginatedPosts,
   getPrivacyPolicyPageData,
+  POSTS_PER_PAGE,
 };

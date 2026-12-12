@@ -4,6 +4,7 @@ import { Montserrat } from "next/font/google";
 import Footer from "@/components/Layout/Footer/Footer";
 import Navigation from "@/components/Layout/Navigation/Navigation";
 import { getNavData } from "@/utils/sanityPageData";
+import { baseOpenGraph, baseTwitter } from "@/utils/metadata";
 import StructuredData from "@/app/StructuredData";
 import { GoogleTag } from "@/components/analytics/GoogleTag/GoogleTag";
 import { ContactTracking } from "@/components/analytics/ContactTracking/ContactTracking";
@@ -29,30 +30,11 @@ export const metadata: Metadata = {
     "Gabinet kosmetologii estetycznej i regeneracyjnej Olgi Noszczyk w Warszawie. Kosmetologia holistyczna i hi-tech: zabiegi na twarz, mezoterapia igłowa, stymulatory tkankowe.",
 
   openGraph: {
-    title: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna",
-    description:
-      "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.",
+    ...baseOpenGraph,
     url: "https://www.olganoszczyk.pl/",
-    siteName: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
-    images: [
-      {
-        url: "/social-card.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna. Kosmetolog w białym fartuchu kosmetycznym, opierająca dłonie na podręcznikach „Skuteczna stymulacja tkankowa”, w tle monstery.",
-      },
-    ],
-    locale: "pl_PL",
-    type: "website",
   },
 
-  twitter: {
-    card: "summary_large_image",
-    title: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna",
-    description:
-      "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.",
-    images: ["/social-card.jpg"],
-  },
+  twitter: baseTwitter,
 };
 
 export default async function RootLayout({

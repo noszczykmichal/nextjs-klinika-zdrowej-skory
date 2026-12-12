@@ -11,6 +11,43 @@ import {
   getSinglePostData,
 } from "@/utils/sanityPageData";
 
+const SITE_TITLE = "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna";
+const SITE_SOCIAL_DESCRIPTION =
+  "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.";
+const SOCIAL_CARD_URL = "/social-card.jpg";
+
+/**
+ * Site-wide Open Graph tags (root layout defaults).
+ *
+ * Next.js doesn't merge `openGraph` between layout and page: a page that sets
+ * `openGraph` replaces the layout's object completely, dropping the image,
+ * site name and locale. Spread this into a page's `openGraph` and override
+ * only what differs (title, description, url).
+ */
+const baseOpenGraph = {
+  title: SITE_TITLE,
+  description: SITE_SOCIAL_DESCRIPTION,
+  siteName: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
+  images: [
+    {
+      url: SOCIAL_CARD_URL,
+      width: 1200,
+      height: 630,
+      alt: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna. Kosmetolog w białym fartuchu kosmetycznym, opierająca dłonie na podręcznikach „Skuteczna stymulacja tkankowa”, w tle monstery.",
+    },
+  ],
+  locale: "pl_PL",
+  type: "website",
+} satisfies Metadata["openGraph"];
+
+/** Site-wide Twitter card tags; same replace-not-merge rule as `baseOpenGraph`. */
+const baseTwitter = {
+  card: "summary_large_image",
+  title: SITE_TITLE,
+  description: SITE_SOCIAL_DESCRIPTION,
+  images: [SOCIAL_CARD_URL],
+} satisfies Metadata["twitter"];
+
 /**
  * Builds a Next.js Metadata object (title, description, OG and Twitter tags)
  * for a single resource page (treatment/training detail page).
@@ -31,6 +68,7 @@ function buildSEOMetaData({
   imageUrl,
   imageWidth,
   imageHeight,
+  article,
 }: {
   resourceType: ResourceType;
   categorySlug: string;
@@ -40,6 +78,13 @@ function buildSEOMetaData({
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
+  /** marks the page as og:type "article" (blog posts) */
+  article?: {
+    /** ISO date, rendered as article:published_time */
+    publishedTime: string;
+    /** category name, rendered as article:section */
+    section?: string;
+  };
 }): Pick<
   Metadata,
   "alternates" | "title" | "description" | "openGraph" | "twitter"
@@ -59,9 +104,14 @@ function buildSEOMetaData({
     alternates: { canonical: canonicalUrl },
     title,
     description,
+    // spread the site-wide defaults (site name, locale, type): a page's
+    // openGraph/twitter replaces the layout's instead of merging; the
+    // resource's own image overrides the default social card
     openGraph: {
+      ...baseOpenGraph,
       title,
       description,
+      url: canonicalUrl,
       images: [
         {
           url: imageUrl,
@@ -69,9 +119,14 @@ function buildSEOMetaData({
           height: imageHeight,
         },
       ],
+      ...(article && {
+        type: "article",
+        publishedTime: article.publishedTime,
+        section: article.section,
+      }),
     },
     twitter: {
-      card: "summary_large_image",
+      ...baseTwitter,
       title,
       description,
       images: [imageUrl],
@@ -162,7 +217,7 @@ function createPostMetaData() {
     }
 
     const { imageData, postData } = fetchedData;
-    const { title, summary } = postData;
+    const { title, summary, publishedAt, category } = postData;
     const { src, height, width } = imageData.img;
 
     return buildSEOMetaData({
@@ -174,11 +229,17 @@ function createPostMetaData() {
       imageUrl: src,
       imageWidth: width,
       imageHeight: height,
+      // posts without a publish date stay og:type "website"
+      ...(publishedAt && {
+        article: { publishedTime: publishedAt, section: category?.title },
+      }),
     });
   };
 }
 
 export {
+  baseOpenGraph,
+  baseTwitter,
   buildSEOMetaData,
   createResourceMetadataGenerator,
   createCategoryMetadataGenerator,
