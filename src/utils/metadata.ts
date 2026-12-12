@@ -96,9 +96,14 @@ function buildSEOMetaData({
     alternates: { canonical: canonicalUrl },
     title,
     description,
+    // spread the site-wide defaults (site name, locale, type): a page's
+    // openGraph/twitter replaces the layout's instead of merging; the
+    // resource's own image overrides the default social card
     openGraph: {
+      ...baseOpenGraph,
       title,
       description,
+      url: canonicalUrl,
       images: [
         {
           url: imageUrl,
@@ -108,7 +113,7 @@ function buildSEOMetaData({
       ],
     },
     twitter: {
-      card: "summary_large_image",
+      ...baseTwitter,
       title,
       description,
       images: [imageUrl],
