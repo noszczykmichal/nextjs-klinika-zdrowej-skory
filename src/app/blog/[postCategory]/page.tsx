@@ -7,6 +7,7 @@ import MainBanner from "@/components/HomePage/MainBanner/MainBanner";
 import ItemsList from "@/components/ui/custom/ItemsList/ItemsList";
 import PostsPagination from "@/components/ui/custom/PostsPagination/PostsPagination";
 import { getPaginatedPosts } from "@/utils/sanityPageData";
+import { baseOpenGraph, baseTwitter } from "@/utils/metadata";
 import {
   getPageHref,
   getPageParam,
@@ -39,16 +40,28 @@ export async function generateMetadata({
   const { items } = await getPaginatedPosts(page, postCategory);
   const categoryTitle = items[0]?.category.title;
 
+  // no posts only happens for requests that end in a redirect or a 404,
+  // but keep the tags readable instead of printing "undefined"
+  const topic = categoryTitle
+    ? `${categoryTitle} – blog o kosmetologii`
+    : "Blog o kosmetologii";
+  const title =
+    page === 1
+      ? `${topic} | Olga Noszczyk`
+      : `${topic} – strona ${page} | Olga Noszczyk`;
+  const description = `${categoryTitle ? `${categoryTitle} – artykuły` : "Artykuły"} z bloga Olgi Noszczyk o kosmetologii estetycznej i regeneracyjnej: porady, opisy zabiegów i nowości z gabinetu w Warszawie.`;
+  const pageUrl = getPageHref(`/blog/${postCategory}`, page);
+
   return {
-    title: {
-      absolute:
-        page === 1
-          ? `${categoryTitle} - blog o kosmetologii | Olga Noszczyk`
-          : `${categoryTitle} - blog o kosmetologii – strona ${page} | Olga Noszczyk`,
-    },
     alternates: {
-      canonical: getPageHref(`/blog/${postCategory}`, page),
+      canonical: pageUrl,
     },
+    title: { absolute: title },
+    description,
+    // spread the site-wide defaults: a page's openGraph/twitter replaces the
+    // layout's instead of merging, which would drop the image and site name
+    openGraph: { ...baseOpenGraph, title, description, url: pageUrl },
+    twitter: { ...baseTwitter, title, description },
   };
 }
 

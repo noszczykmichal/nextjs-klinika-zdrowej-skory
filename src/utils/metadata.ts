@@ -11,6 +11,43 @@ import {
   getSinglePostData,
 } from "@/utils/sanityPageData";
 
+const SITE_TITLE = "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna";
+const SITE_SOCIAL_DESCRIPTION =
+  "Gabinet kosmetologii estetycznej i regeneracyjnej w Warszawie – miejsce tworzone z pasją i sercem.";
+const SOCIAL_CARD_URL = "/social-card.jpg";
+
+/**
+ * Site-wide Open Graph tags (root layout defaults).
+ *
+ * Next.js doesn't merge `openGraph` between layout and page: a page that sets
+ * `openGraph` replaces the layout's object completely, dropping the image,
+ * site name and locale. Spread this into a page's `openGraph` and override
+ * only what differs (title, description, url).
+ */
+const baseOpenGraph = {
+  title: SITE_TITLE,
+  description: SITE_SOCIAL_DESCRIPTION,
+  siteName: "Olga Noszczyk Kosmetologia Estetyczna i Regeneracyjna",
+  images: [
+    {
+      url: SOCIAL_CARD_URL,
+      width: 1200,
+      height: 630,
+      alt: "Olga Noszczyk – Kosmetologia Estetyczna i Regeneracyjna. Kosmetolog w białym fartuchu kosmetycznym, opierająca dłonie na podręcznikach „Skuteczna stymulacja tkankowa”, w tle monstery.",
+    },
+  ],
+  locale: "pl_PL",
+  type: "website",
+} satisfies Metadata["openGraph"];
+
+/** Site-wide Twitter card tags; same replace-not-merge rule as `baseOpenGraph`. */
+const baseTwitter = {
+  card: "summary_large_image",
+  title: SITE_TITLE,
+  description: SITE_SOCIAL_DESCRIPTION,
+  images: [SOCIAL_CARD_URL],
+} satisfies Metadata["twitter"];
+
 /**
  * Builds a Next.js Metadata object (title, description, OG and Twitter tags)
  * for a single resource page (treatment/training detail page).
@@ -179,6 +216,8 @@ function createPostMetaData() {
 }
 
 export {
+  baseOpenGraph,
+  baseTwitter,
   buildSEOMetaData,
   createResourceMetadataGenerator,
   createCategoryMetadataGenerator,
