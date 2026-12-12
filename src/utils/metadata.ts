@@ -68,6 +68,7 @@ function buildSEOMetaData({
   imageUrl,
   imageWidth,
   imageHeight,
+  article,
 }: {
   resourceType: ResourceType;
   categorySlug: string;
@@ -77,6 +78,13 @@ function buildSEOMetaData({
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
+  /** marks the page as og:type "article" (blog posts) */
+  article?: {
+    /** ISO date, rendered as article:published_time */
+    publishedTime: string;
+    /** category name, rendered as article:section */
+    section?: string;
+  };
 }): Pick<
   Metadata,
   "alternates" | "title" | "description" | "openGraph" | "twitter"
@@ -111,6 +119,11 @@ function buildSEOMetaData({
           height: imageHeight,
         },
       ],
+      ...(article && {
+        type: "article",
+        publishedTime: article.publishedTime,
+        section: article.section,
+      }),
     },
     twitter: {
       ...baseTwitter,
@@ -204,7 +217,7 @@ function createPostMetaData() {
     }
 
     const { imageData, postData } = fetchedData;
-    const { title, summary } = postData;
+    const { title, summary, publishedAt, category } = postData;
     const { src, height, width } = imageData.img;
 
     return buildSEOMetaData({
@@ -216,6 +229,10 @@ function createPostMetaData() {
       imageUrl: src,
       imageWidth: width,
       imageHeight: height,
+      // posts without a publish date stay og:type "website"
+      ...(publishedAt && {
+        article: { publishedTime: publishedAt, section: category?.title },
+      }),
     });
   };
 }
