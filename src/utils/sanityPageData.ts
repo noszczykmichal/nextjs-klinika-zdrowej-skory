@@ -1,7 +1,7 @@
 import { client } from "@/sanity/client";
 import { cache } from "react";
 
-import {
+import type {
   ListItemData,
   ResourceCategory,
   ResourceType,
@@ -10,9 +10,34 @@ import {
   ResourceDetails,
   PostDetails,
   PrivacyPolicyDetails,
+  BannerImageData,
+  ImageMeta,
 } from "@/types/types";
 import { urlFor } from "@/utils/clientSideUtils";
-import { getImage } from "@/utils/serverSideUtils";
+import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
+
+/** builds banner image data from Sanity metadata, without downloading the image */
+const buildImageData = (
+  mainImage: SanityImageSource,
+  meta: ImageMeta,
+): BannerImageData => {
+  // urlFor applies the crop set in Sanity, but `dimensions` describe the original
+  const crop =
+    typeof mainImage === "object" && "crop" in mainImage
+      ? mainImage.crop
+      : undefined;
+  const { left = 0, right = 0, top = 0, bottom = 0 } = crop ?? {};
+  const { width, height } = meta.dimensions;
+
+  return {
+    img: {
+      src: urlFor(mainImage)!.fit("max").url(),
+      width: Math.round(width * (1 - left - right)),
+      height: Math.round(height * (1 - top - bottom)),
+    },
+    base64: meta.lqip ?? "",
+  };
+};
 
 const options = { next: { revalidate: 30 } };
 
@@ -45,7 +70,16 @@ async function getCategoryPageData(
 const getCategoryResources = cache(
   async (resourceType: ResourceType, categorySlug: string) => {
     const categoryType = `${resourceType}Category`;
-    const CATEGORY_QUERY = `*[_type== '${categoryType}' && categorySlug.current==$categorySlug][0]{_id, altForMainImage, description, categorySlug, mainImage, title, summary}`;
+    const CATEGORY_QUERY = `*[_type == "${categoryType}" && categorySlug.current == $categorySlug][0]{
+  _id,
+  altForMainImage,
+  description,
+  categorySlug,
+  mainImage,
+  "mainImageMeta": mainImage.asset->metadata { dimensions, lqip },
+  title,
+  summary
+}`;
 
     const categoryData = await client.fetch<ResourceCategory>(
       CATEGORY_QUERY,
@@ -57,8 +91,10 @@ const getCategoryResources = cache(
       return null;
     }
 
-    const mainImageUrl = urlFor(categoryData.mainImage)!.fit("max").url();
-    const imageData = await getImage(mainImageUrl);
+    const imageData = buildImageData(
+      categoryData.mainImage,
+      categoryData.mainImageMeta,
+    );
 
     return { categoryData, imageData };
   },
@@ -69,6 +105,7 @@ const getResourcePageData = cache(
   async (resourceType: ResourceType, resourceSlug: string) => {
     const RESOURCE_QUERY = `*[_type == "${resourceType}" && ${resourceType}Slug.current == $resourceSlug][0]{
   mainImage,
+  "mainImageMeta": mainImage.asset->metadata { dimensions, lqip },
   title,
   metaDescription,
   summary,
@@ -104,8 +141,10 @@ const getResourcePageData = cache(
       return null;
     }
 
-    const mainImageUrl = urlFor(resourceData.mainImage)!.fit("max").url();
-    const imageData = await getImage(mainImageUrl);
+    const imageData = buildImageData(
+      resourceData.mainImage,
+      resourceData.mainImageMeta,
+    );
 
     return {
       resourceData,
@@ -187,6 +226,7 @@ const getSinglePostData = cache(async ({ post }: { post: string }) => {
   altForMainImage,
   publishedAt,
   mainImage,
+  "mainImageMeta": mainImage.asset->metadata { dimensions, lqip },
   title,
   summary,
   postContent[]{
@@ -218,8 +258,7 @@ const getSinglePostData = cache(async ({ post }: { post: string }) => {
     return null;
   }
 
-  const mainImageUrl = urlFor(postData.mainImage)!.fit("max").url();
-  const imageData = await getImage(mainImageUrl);
+  const imageData = buildImageData(postData.mainImage, postData.mainImageMeta);
 
   return { postData, imageData };
 });
@@ -299,6 +338,7 @@ async function getPrivacyPolicyPageData() {
 }
 
 export {
+  buildImageData,
   getCategoryPageData,
   getResourcePageData,
   getNavData,
