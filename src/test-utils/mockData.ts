@@ -64,6 +64,9 @@ export const mockPostDetailsWithTreatment: PostDetails = {
       _type: "reference",
     },
   },
+  mainImageMeta: {
+    dimensions: { width: 600, height: 400 },
+  },
   postContent: [
     {
       _key: "0a66123d783f",
@@ -398,6 +401,9 @@ export const mockPostDetailsWithCategory: PostDetails = {
       _ref: "image-d2ef790fa8062489e383d7f509d375d452f01fe1-1364x1300-jpg",
       _type: "reference",
     },
+  },
+  mainImageMeta: {
+    dimensions: { width: 1364, height: 1300 },
   },
   postContent: [
     {
