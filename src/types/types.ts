@@ -20,13 +20,12 @@ export interface CategoryDetails {
   categorySlug: SlugField;
 }
 
-export interface PlaiceholderResult {
+export interface BannerImageData {
   img: {
     src: string;
     height: number;
     width: number;
   };
-
   base64: string;
 }
 
@@ -37,7 +36,7 @@ interface BaseContentData {
 }
 
 export interface BannerData extends BaseContentData {
-  imageData: PlaiceholderResult | null;
+  imageData: BannerImageData | null;
 }
 
 export interface ListItemData extends BannerData {
@@ -59,16 +58,23 @@ export interface PostDetails extends ListItemData {
     } | null;
     treatmentSlug: SlugField;
   } | null;
+  mainImageMeta: ImageMeta;
 }
 
 export interface Resource extends BaseContentData {
   description: PortableTextBlock[];
   mainImage: SanityImageSource;
+  mainImageMeta: ImageMeta;
 }
 
 export interface ResourceDetails extends Resource {
   metaDescription: string;
   category: CategoryDetails;
+}
+
+export interface ImageMeta {
+  dimensions: { width: number; height: number };
+  lqip?: string;
 }
 
 export interface ResourceCategory extends Resource {
@@ -155,9 +161,7 @@ export interface PrivacyPolicyDetails {
   policyContent: PortableTextBlock[];
 }
 export type ResourceCategoryType =
-  | "treatmentCategory"
-  | "trainingCategory"
-  | "postCategory";
+  "treatmentCategory" | "trainingCategory" | "postCategory";
 
 export type MainRoute = "zabiegi" | "szkolenia" | "blog";
 

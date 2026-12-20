@@ -1,6 +1,5 @@
 import type { RuleSetRule } from "webpack";
 import type { NextConfig } from "next";
-import withPlaiceholder from "@plaiceholder/next";
 
 /* webpack config from https://react-svgr.com/docs/next/ */
 
@@ -71,4 +70,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPlaiceholder(nextConfig);
+export default nextConfig;
