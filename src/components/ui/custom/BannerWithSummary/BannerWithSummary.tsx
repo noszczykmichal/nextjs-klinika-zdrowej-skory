@@ -13,10 +13,10 @@ export default function BannerWithSummary({
   const { title: headerText, summary, imageData, altForMainImage } = bannerData;
 
   return (
-    <div className="mt-[20px] h-[625px] rounded-[var(--big-border-radius)] sm:mt-0 sm:flex sm:h-[70vh] sm:max-h-[500px]">
+    <div className="mt-5 h-156.25 rounded-(--big-border-radius) sm:mt-0 sm:flex sm:h-[70vh] sm:max-h-125">
       <div className="relative flex h-[40%] items-center justify-center sm:h-full sm:w-[50%]">
         <Image
-          className="w-full rounded-tl-[var(--big-border-radius)] rounded-tr-[var(--big-border-radius)] object-cover sm:rounded-tr-none sm:rounded-bl-[var(--big-border-radius)]"
+          className="w-full rounded-tl-(--big-border-radius) rounded-tr-(--big-border-radius) object-cover sm:rounded-tr-none sm:rounded-bl-(--big-border-radius)"
           src={pkBannerLeft}
           alt=""
           fill
@@ -25,7 +25,7 @@ export default function BannerWithSummary({
           priority
           sizes="(max-width: 640px) 100vw, 50vw"
         />
-        <div className="xxs:p-5 xxs:gap-[20px] absolute flex h-full w-full flex-col items-end justify-center p-3 sm:gap-[30px] lg:gap-[50px] lg:py-10">
+        <div className="xxs:p-5 xxs:gap-5 absolute flex h-full w-full flex-col items-end justify-center p-3 sm:gap-7.5 lg:gap-12.5 lg:py-10">
           <h1 className="heading-post-banner w-[90%] text-right font-extralight">
             {headerText}
           </h1>
@@ -40,9 +40,10 @@ export default function BannerWithSummary({
             placeholder={imageData?.base64 ? "blur" : "empty"}
             blurDataURL={imageData.base64}
             fill
-            className="rounded-br-[var(--big-border-radius)] rounded-bl-[var(--big-border-radius)] object-cover sm:rounded-tr-[var(--big-border-radius)] sm:rounded-bl-none"
+            className="rounded-br-(--big-border-radius) rounded-bl-(--big-border-radius) object-cover sm:rounded-tr-(--big-border-radius) sm:rounded-bl-none"
             priority
             sizes="(max-width: 640px) 100vw, (min-width: 641px) min(50vw, 650px)"
+            style={{ objectPosition: imageData.objectPosition }}
           />
         )}
       </div>

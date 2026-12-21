@@ -34,4 +34,13 @@ describe("buildImageData", () => {
 
     expect(result.base64).toBe("");
   });
+
+  it("sets objectPosition only when the image has a hotspot", () => {
+    const hotspot = { x: 0.5, y: 0.2, width: 0.3, height: 0.3 };
+
+    expect(buildImageData({ ...mainImage, hotspot }, meta).objectPosition).toBe(
+      "50% 20%",
+    );
+    expect(buildImageData(mainImage, meta).objectPosition).toBeUndefined();
+  });
 });

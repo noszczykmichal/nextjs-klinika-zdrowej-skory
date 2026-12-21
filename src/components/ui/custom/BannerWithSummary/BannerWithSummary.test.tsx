@@ -36,6 +36,23 @@ describe("BannerWithSummary component", () => {
     expect(rightBanner).toHaveAttribute("alt", mockBannerData.altForMainImage);
   });
 
+  it("positions the image using the hotspot from Sanity", () => {
+    const bannerDataWithHotspot = {
+      ...mockBannerData,
+      imageData: { ...mockBannerData.imageData!, objectPosition: "50% 20%" },
+    };
+
+    render(<BannerWithSummary bannerData={bannerDataWithHotspot} />);
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("50% 20%");
+  });
+
+  it("keeps the default position when no hotspot is set", () => {
+    render(<BannerWithSummary bannerData={mockBannerData} />);
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("");
+  });
+
   it("does not render dynamic image when imageData is null", () => {
     const bannerDataWithoutImage = {
       ...mockBannerData,
