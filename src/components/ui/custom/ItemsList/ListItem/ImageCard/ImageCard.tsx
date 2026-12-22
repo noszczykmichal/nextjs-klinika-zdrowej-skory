@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 
 import { TopLevelRoute, ListItemData } from "@/types/types";
-import { urlFor } from "@/utils/clientSideUtils";
+import { getObjectPosition, urlFor } from "@/utils/clientSideUtils";
 
 interface ImageCardProps {
   itemData: ListItemData;
@@ -29,6 +29,7 @@ export default function ImageCard({ itemData, rootRoute }: ImageCardProps) {
             fill
             className="h-full w-full object-cover"
             sizes="(max-width: 768px) 100vw, (min-width: 769px) min(30vw, 300px)"
+            style={{ objectPosition: getObjectPosition(mainImage) }}
           />
 
           <div className="absolute top-0 left-0 z-[2] flex h-full w-full flex-col justify-between bg-black/30 p-2">
