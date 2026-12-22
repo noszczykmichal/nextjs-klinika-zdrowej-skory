@@ -13,7 +13,7 @@ import type {
   BannerImageData,
   ImageMeta,
 } from "@/types/types";
-import { urlFor } from "@/utils/clientSideUtils";
+import { getObjectPosition, urlFor } from "@/utils/clientSideUtils";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 /** builds banner image data from Sanity metadata, without downloading the image */
@@ -36,6 +36,7 @@ const buildImageData = (
       height: Math.round(height * (1 - top - bottom)),
     },
     base64: meta.lqip ?? "",
+    objectPosition: getObjectPosition(mainImage),
   };
 };
 

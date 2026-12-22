@@ -57,6 +57,26 @@ describe("PostPageBanner component", () => {
     expect(image).toBeInTheDocument();
   });
 
+  it("positions the main image using the hotspot from Sanity", () => {
+    const postDetailsWithHotspot = {
+      ...mockPostDetailsWithCategory,
+      imageData: {
+        ...mockPostDetailsWithCategory.imageData!,
+        objectPosition: "50% 20%",
+      },
+    };
+
+    render(<PostPageBanner postDetails={postDetailsWithHotspot} />);
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("50% 20%");
+  });
+
+  it("keeps the default position when no hotspot is set", () => {
+    render(<PostPageBanner postDetails={mockPostDetailsWithCategory} />);
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("");
+  });
+
   it("does not render main image when imageData is missing", () => {
     render(
       <PostPageBanner

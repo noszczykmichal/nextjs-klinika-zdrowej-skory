@@ -78,7 +78,8 @@ vi.mock("embla-carousel-autoplay", () => ({
 }));
 
 // The fixture's image reference isn't a real Sanity asset id.
-vi.mock("@/utils/clientSideUtils", () => ({
+vi.mock("@/utils/clientSideUtils", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/utils/clientSideUtils")>()),
   urlFor: () => ({
     fit: () => ({ url: () => "https://cdn.sanity.io/images/test.jpg" }),
   }),
@@ -127,6 +128,27 @@ describe("ResponsiveCarousel component", () => {
     expect(
       screen.getByRole("link", { name: "Więcej: Oczyszczanie wodorowe" }),
     ).toBeInTheDocument();
+  });
+
+  it("positions each post image using its hotspot from Sanity", () => {
+    const postsWithHotspot: ListItemData[] = [
+      {
+        ...posts[0],
+        mainImage: {
+          asset: { _ref: "test-image", _type: "reference" },
+          hotspot: { x: 0.5, y: 0.2, width: 0.3, height: 0.3 },
+        },
+      },
+      ...posts.slice(1),
+    ];
+
+    render(<ResponsiveCarousel posts={postsWithHotspot} />);
+
+    expect(
+      screen
+        .getAllByRole("img", { name: mockListItem.altForMainImage })
+        .map((image) => image.style.objectPosition),
+    ).toEqual(["50% 20%", "", ""]);
   });
 
   describe("slide dots", () => {

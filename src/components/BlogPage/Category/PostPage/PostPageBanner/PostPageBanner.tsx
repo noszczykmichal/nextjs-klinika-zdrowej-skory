@@ -76,6 +76,7 @@ export default function PostPageBanner({ postDetails }: PostPageBannerProps) {
             className="rounded-br-[var(--big-border-radius)] rounded-bl-[var(--big-border-radius)] object-cover sm:rounded-tr-[var(--big-border-radius)] sm:rounded-bl-none"
             priority
             sizes="(max-width: 640px) 100vw, (min-width: 641px) min(50vw, 650px)"
+            style={{ objectPosition: imageData.objectPosition }}
           />
         )}
       </div>

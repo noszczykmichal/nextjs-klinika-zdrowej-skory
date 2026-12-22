@@ -27,6 +27,8 @@ export interface BannerImageData {
     width: number;
   };
   base64: string;
+  /** CSS `object-position` from the Sanity hotspot; undefined when none is set */
+  objectPosition?: string;
 }
 
 interface BaseContentData {

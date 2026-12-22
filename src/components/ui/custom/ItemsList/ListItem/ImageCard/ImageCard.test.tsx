@@ -4,7 +4,8 @@ import { urlFor } from "@/utils/clientSideUtils";
 import ImageCard from "@/components/ui/custom/ItemsList/ListItem/ImageCard/ImageCard";
 import { ListItemData } from "@/types/types";
 
-vi.mock("@/utils/clientSideUtils", () => ({
+vi.mock("@/utils/clientSideUtils", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/utils/clientSideUtils")>()),
   urlFor: vi.fn(),
 }));
 
@@ -52,6 +53,26 @@ describe("ImageCard component", () => {
 
     const image = screen.getByRole("img");
     expect(image).toHaveAttribute("alt", "Test alt text");
+  });
+
+  it("positions the image using the hotspot from Sanity", () => {
+    const itemDataWithHotspot: ListItemData = {
+      ...mockItemData,
+      mainImage: {
+        asset: { _ref: "test-image", _type: "reference" },
+        hotspot: { x: 0.5, y: 0.2, width: 0.3, height: 0.3 },
+      },
+    };
+
+    render(<ImageCard itemData={itemDataWithHotspot} rootRoute={rootRoute} />);
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("50% 20%");
+  });
+
+  it("keeps the default position when no hotspot is set", () => {
+    render(<ImageCard itemData={mockItemData} rootRoute={rootRoute} />);
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("");
   });
 
   it("renders category title inside overlay", () => {

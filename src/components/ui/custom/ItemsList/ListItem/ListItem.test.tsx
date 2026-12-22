@@ -15,7 +15,8 @@ vi.mock("next-reveal", () => ({
   ),
 }));
 
-vi.mock("@/utils/clientSideUtils", () => ({
+vi.mock("@/utils/clientSideUtils", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/utils/clientSideUtils")>()),
   urlFor: vi.fn(),
 }));
 

@@ -10,7 +10,8 @@ vi.mock("next-reveal", () => ({
   ),
 }));
 
-vi.mock("@/utils/clientSideUtils", () => ({
+vi.mock("@/utils/clientSideUtils", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/utils/clientSideUtils")>()),
   urlFor: vi.fn(),
 }));
 
@@ -41,6 +42,34 @@ describe("ResourceCard component", () => {
     expect(
       screen.getByText("Zabieg nawilżający i odmładzający skórę."),
     ).toBeInTheDocument();
+  });
+
+  it("positions the image using the hotspot from Sanity", () => {
+    const cardDataWithHotspot = {
+      ...mockListItem,
+      mainImage: {
+        asset: { _ref: "test-image", _type: "reference" },
+        hotspot: { x: 0.5, y: 0.2, width: 0.3, height: 0.3 },
+      },
+    };
+
+    render(
+      <ul>
+        <ResourceCard cardData={cardDataWithHotspot} resourceType="treatment" />
+      </ul>,
+    );
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("50% 20%");
+  });
+
+  it("keeps the default position when no hotspot is set", () => {
+    render(
+      <ul>
+        <ResourceCard cardData={mockListItem} resourceType="treatment" />
+      </ul>,
+    );
+
+    expect(screen.getByRole("img").style.objectPosition).toBe("");
   });
 
   it.each([
