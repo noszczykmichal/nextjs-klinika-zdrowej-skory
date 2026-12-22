@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { RevealWrapper } from "next-reveal";
 
-import { urlFor } from "@/utils/clientSideUtils";
+import { getObjectPosition, urlFor } from "@/utils/clientSideUtils";
 import { ListItemData, ResourceType } from "@/types/types";
 import StyledButton from "@/components/ui/custom/StyledButton/StyledButton";
 
@@ -38,6 +38,7 @@ export default function ResourceCard({
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 30vw, (max-width: 1024px) 50vw, (min-width: 1025px) min(15vw, 200px)"
+              style={{ objectPosition: getObjectPosition(mainImage) }}
             />
           </div>
           <div className="flex flex-col justify-between gap-2.5 sm:w-[70%] md:w-full lg:w-[70%]">
