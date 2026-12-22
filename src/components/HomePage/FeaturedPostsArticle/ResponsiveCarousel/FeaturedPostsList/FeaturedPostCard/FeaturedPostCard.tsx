@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 
 import { ListItemData } from "@/types/types";
-import { urlFor } from "@/utils/clientSideUtils";
+import { getObjectPosition, urlFor } from "@/utils/clientSideUtils";
 import StyledButton from "@/components/ui/custom/StyledButton/StyledButton";
 
 interface FeaturedPostCardProps {
@@ -29,6 +29,9 @@ export default function FeaturedPostCard({
                 fill
                 className="h-full w-full object-cover"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, (min-width: 1025px) min(30vw, 385px)"
+                style={{
+                  objectPosition: getObjectPosition(featuredPost.mainImage),
+                }}
               />
             </div>
             <h3
