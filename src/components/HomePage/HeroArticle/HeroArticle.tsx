@@ -20,7 +20,7 @@ export default function HeroArticle({
     <p
       className={cn(
         (el.padding ?? index < articleContent.length - 1) && "pb-6.5",
-        el.bold && "font-bold",
+        el.bold && "font-semibold",
       )}
       key={el.id}
     >
