@@ -49,17 +49,42 @@ export const homePageArticleContent: HeroArticleData[] = [
   {
     id: 1,
     paragraphContent:
-      "Nazywam się Olga Noszczyk i z pełnym zaangażowaniem prowadzę gabinet Kosmetologii Estetycznej i Regeneracyjnej w Warszawie – miejsce, które powstało z miłości do kosmetologii i troski o drugiego człowieka. Każdy, kto przekracza próg mojego gabinetu, może liczyć na pełną uwagę, indywidualne podejście i zabiegi dopasowane nie tylko do potrzeb skóry, ale i stylu życia. W swoją pracę wkładam całe serce – wierzę, że tylko wtedy efekty są prawdziwie trwałe i piękne.",
+      "Witaj w przestrzeni, w której nowoczesna kosmetologia spotyka się z nauką, zaawansowaną technologią oraz holistycznym podejściem do zdrowia i długowieczności skóry. Mój gabinet kosmetologiczny w Warszawie powstał z myślą o osobach, które cenią profesjonalizm, indywidualne podejście, bezpieczeństwo oraz świadomą troskę o swoją skórę.",
   },
   {
     id: 2,
     paragraphContent:
-      "Łączę kosmetologię holistyczną, estetyczną i hi-tech, pracując wyłącznie na sprawdzonych, najwyższej klasy urządzeniach i preparatach. Nieustannie poszerzam swoją wiedzę i umiejętności, by móc oferować Ci najskuteczniejsze terapie oparte na najnowszych osiągnięciach nauki. Jeśli szukasz miejsca, gdzie Twoje potrzeby naprawdę mają znaczenie – jesteś we właściwym miejscu.",
+      "Fundamentem mojej pracy jest profesjonalna diagnostyka kosmetologiczna z wykorzystaniem nowoczesnego urządzenia Skin Vision, pozwalająca na dokładniejszą analizę kondycji skóry, poznanie jej indywidualnych potrzeb oraz świadome planowanie spersonalizowanych terapii.",
   },
   {
     id: 3,
     paragraphContent:
-      "Zapraszam Cię do świata, w którym piękno zaczyna się od zdrowej, zadbanej skóry i pełnego szacunku podejścia do Ciebie jako człowieka.",
+      "Specjalizuję się w kosmetologii estetycznej i regeneracyjnej, zaawansowanych technologiach Hi-Tech oraz koncepcji Skin Longevity. Łączę aktualną wiedzę naukową z wieloletnim doświadczeniem gabinetowym, nieustannie rozwijając ofertę o innowacyjne technologie i starannie wyselekcjonowane marki kosmetologiczne. W mojej filozofii pracy szczególne miejsce zajmują regeneracja komórkowa, poprawa jakości i struktury skóry, profilaktyka przedwczesnego starzenia oraz kompleksowe terapie łączone. Jako kosmetolog i dietetyk kliniczny uwzględniam również znaczenie odżywiania, metabolizmu i stylu życia w utrzymaniu zdrowej skóry.",
+  },
+  {
+    id: 4,
+    paragraphContent:
+      "Moja działalność to także profesjonalna edukacja. W ramach Mazowieckiego Centrum Szkoleniowego prowadzę autorskie szkolenia specjalistyczne oraz sześciomiesięczną Akademię Kosmetologii Estetycznej, Regeneracyjnej i Hi-Tech.",
+  },
+  {
+    id: 5,
+    paragraphContent:
+      "Nie wierzę w uniwersalne schematy. Wierzę w precyzyjną diagnostykę, siłę nauki, świadomą regenerację i indywidualne podejście do każdej skóry.",
+    bold: true,
+  },
+  {
+    id: 6,
+    paragraphContent: "Zapraszam Cię do mojego świata świadomej kosmetologii.",
+  },
+  {
+    id: 7,
+    paragraphContent: "Olga Noszczyk",
+    padding: false,
+  },
+  {
+    id: 16,
+    paragraphContent: "Science of Beauty. Art of Longevity",
+    bold: true,
   },
 ];
 

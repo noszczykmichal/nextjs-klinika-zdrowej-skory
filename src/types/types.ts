@@ -94,6 +94,8 @@ export interface RouteData {
 export interface HeroArticleData {
   id: number;
   paragraphContent: string;
+  padding?: boolean;
+  bold?: boolean;
 }
 
 export interface FormFieldConfig {

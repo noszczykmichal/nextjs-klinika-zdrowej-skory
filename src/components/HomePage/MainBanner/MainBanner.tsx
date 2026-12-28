@@ -1,7 +1,7 @@
 import Image, { StaticImageData } from "next/image";
 
 import pkBannerLeft from "@/assets/pk-banner-left.jpg";
-import bannerRightImage from "@/assets/home_page_banner_right.jpg";
+import bannerRightImage from "@/assets/home_page_banner.jpg";
 
 interface MainBannerProps {
   headerText: string;
@@ -41,7 +41,7 @@ export default function MainBanner({
           blurDataURL={blurData}
           alt={
             customAlt ||
-            "Olga Noszczyk w białym fartuchu medycznym opiera się o stertę książek branżowych ('Skuteczna Stymulacja Tkankowa' tom I i II oraz 'Iniekcje Estetyczne Twarzy') stojąc na tle bujnych liści monstery, obok bukietu różowych kwiatów"
+            "Olga Noszczyk, kosmetolog, w eleganckim białym garniturze, ze splecionymi dłońmi, na szarym tle."
           }
           fill
           className="rounded-br-big rounded-bl-big sm:rounded-tr-big object-cover object-top sm:rounded-bl-none"
