@@ -3,6 +3,7 @@
 import { RevealWrapper } from "next-reveal";
 
 import { HeroArticleData } from "@/types/types";
+import { cn } from "@/lib/utils";
 
 interface HeroArticleProps {
   headerText: string;
@@ -17,7 +18,10 @@ export default function HeroArticle({
 }: HeroArticleProps) {
   const content = articleContent.map((el, index) => (
     <p
-      className={`${index < articleContent.length - 1 ? "pb-6.5" : ""} `}
+      className={cn(
+        (el.padding ?? index < articleContent.length - 1) && "pb-6.5",
+        el.bold && "font-bold",
+      )}
       key={el.id}
     >
       {el.paragraphContent}
