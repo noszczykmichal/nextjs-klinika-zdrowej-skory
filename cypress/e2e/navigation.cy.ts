@@ -59,7 +59,7 @@ describe("Navigation", () => {
         "open",
       );
 
-      cy.get(`h1:contains('Poznaj mnie bliżej')`).click();
+      cy.get(`h1:contains('Kosmetologia Estetyczna i Regeneracyjna')`).click();
       cy.get(dropDownElementTreatments).should("not.be.visible");
       cy.get(dropDownTriggerTreatments).should(
         "have.attr",
