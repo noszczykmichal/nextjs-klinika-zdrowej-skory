@@ -15,6 +15,7 @@ import {
   parsePageParam,
   resolvePage,
 } from "@/utils/pagination";
+import blogPhoto from "@/assets/blog.jpg";
 
 type CategoryPageProps = {
   params: Promise<{ postCategory: string }>;
@@ -105,7 +106,11 @@ export default async function CategoryPage({
 
   return (
     <LayoutWrapper breadcrumbData={routesData}>
-      <MainBanner headerText={`Kategoria: ${categoryTitle}`} />
+      <MainBanner
+        headerText={`Kategoria: ${categoryTitle}`}
+        customImage={blogPhoto}
+        customAlt="Olga Noszczyk, kosmetolog, w białej marynarce ze złotymi guzikami, z dłonią przy policzku, na brązowym tle."
+      />
       <ItemsList listItemsData={items} />
       <PostsPagination
         currentPage={page}
