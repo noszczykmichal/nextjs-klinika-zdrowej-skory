@@ -21,7 +21,7 @@ describe("ErrorMessage component", () => {
     const alert = screen.getByRole("alert", { name: "Coś poszło nie tak..." });
 
     expect(alert).toHaveAccessibleDescription(
-      "Błąd: Nie udało się wysłać wiadomości Spróbuj ponownie później lub skontaktuj się z nami telefonicznie.",
+      "Błąd: Nie udało się wysłać wiadomości Spróbuj ponownie później lub skontaktuj się ze mną telefonicznie.",
     );
   });
 

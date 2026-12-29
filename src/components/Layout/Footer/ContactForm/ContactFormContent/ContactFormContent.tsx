@@ -27,7 +27,7 @@ export default function ContactFormContent({
       className="relative flex flex-col justify-between"
     >
       <fieldset className="flex flex-col">
-        <legend className="font-semibold">Napisz do nas!</legend>
+        <legend className="font-semibold">Masz pytanie? Napisz do mnie</legend>
         {contactFormConfig.map((inputEl) => (
           <ContactFormField fieldData={inputEl} key={inputEl.name} />
         ))}
