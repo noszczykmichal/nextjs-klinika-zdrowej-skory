@@ -164,6 +164,16 @@ export interface SitemapCategoryEntry {
 export interface PrivacyPolicyDetails {
   policyContent: PortableTextBlock[];
 }
+
+export interface AboutMeDetails extends Pick<
+  ResourceDetails,
+  "metaDescription" | "mainImage" | "mainImageMeta" | "altForMainImage"
+> {
+  header: string;
+  subHeader: string;
+  aboutMeContent: PortableTextBlock[];
+}
+
 export type ResourceCategoryType =
   "treatmentCategory" | "trainingCategory" | "postCategory";
 

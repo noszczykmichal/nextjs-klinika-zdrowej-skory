@@ -60,7 +60,7 @@ export default function ErrorMessage({
           Błąd: {errorMessage}
         </p>
         <p id={hintId} className="text-white-100 text-center">
-          Spróbuj ponownie później lub skontaktuj się z nami telefonicznie.
+          Spróbuj ponownie później lub skontaktuj się ze mną telefonicznie.
         </p>
       </div>
     </CSSTransition>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PortableText, PortableTextBlock } from "next-sanity";
+import { PortableText, type PortableTextBlock } from "next-sanity";
 import { RevealWrapper } from "next-reveal";
 
 import CategoryResourceList from "@/components/ui/custom/AnimatedArticle/CategoryResourceList/CategoryResourceList";

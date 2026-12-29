@@ -108,7 +108,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/o-nas`,
+      url: `${BASE_URL}/o-mnie`,
       changeFrequency: "yearly" as const,
       priority: 0.5,
     },

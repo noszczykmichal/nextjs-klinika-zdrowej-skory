@@ -7,12 +7,14 @@ interface MainBannerProps {
   headerText: string;
   customImage?: StaticImageData;
   customAlt?: string;
+  objectPosition?: string;
 }
 
 export default function MainBanner({
   headerText,
   customImage,
   customAlt,
+  objectPosition,
 }: MainBannerProps) {
   const blurData = customImage
     ? customImage.blurDataURL
@@ -39,6 +41,7 @@ export default function MainBanner({
           src={customImage || bannerRightImage}
           placeholder="blur"
           blurDataURL={blurData}
+          style={{ objectPosition }}
           alt={
             customAlt ||
             "Olga Noszczyk, kosmetolog, w eleganckim białym garniturze, ze splecionymi dłońmi, na szarym tle."
