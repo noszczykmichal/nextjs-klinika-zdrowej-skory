@@ -3,7 +3,7 @@ describe("Navigation", () => {
 
   describe("on Desktop Viewport", () => {
     const mainNavigationElement = 'nav[aria-label="Main"]';
-    const aboutUsLinkDesktop = `${mainNavigationElement} a[data-testid="o-nas"]`;
+    const aboutMeLinkDesktop = `${mainNavigationElement} a[data-testid="o-mnie"]`;
     const blogLinkDesktop = `${mainNavigationElement} a[data-testid="blog"]`;
     const dropDownTriggerTreatments =
       'a[data-testid="dropDownTrigger-zabiegi"]';
@@ -18,9 +18,9 @@ describe("Navigation", () => {
     it("should correctly display desktop navigation and allow to navigate to correct page when a link is clicked", () => {
       cy.get(mainNavigationElement).should("be.visible");
 
-      cy.get(aboutUsLinkDesktop).click();
-      cy.url().should("include", "/o-nas");
-      cy.contains("h1", "O Nas").should("be.visible");
+      cy.get(aboutMeLinkDesktop).click();
+      cy.url().should("include", "/o-mnie");
+      cy.contains("h1", "O mnie").should("be.visible");
 
       cy.get(blogLinkDesktop).click();
       cy.url().should("include", "/blog");
@@ -59,7 +59,7 @@ describe("Navigation", () => {
         "open",
       );
 
-      cy.get(`h1:contains('Poznaj Nas bliżej')`).click();
+      cy.get(`h1:contains('Poznaj mnie bliżej')`).click();
       cy.get(dropDownElementTreatments).should("not.be.visible");
       cy.get(dropDownTriggerTreatments).should(
         "have.attr",
@@ -130,7 +130,7 @@ describe("Navigation", () => {
   describe("on Mobile Viewport", () => {
     const hamburgerElement = 'button[aria-label="Open main navigation"]';
     const mobileNavElement = 'aside[aria-label="Main mobile navigation"]';
-    const aboutUsLinkElement = `${mobileNavElement} a[data-testid="o-nas"]`;
+    const aboutMeLinkElement = `${mobileNavElement} a[data-testid="o-mnie"]`;
     const blogLinkElement = `${mobileNavElement} a[data-testid="blog"]`;
     const accordionItemElementTreatment =
       'div[data-testid="accordionItem-zabiegi"]';
@@ -162,11 +162,11 @@ describe("Navigation", () => {
     it("should navigate to the correct page when clicking a link in the mobile navigation", () => {
       cy.get(hamburgerElement).click();
       cy.get(mobileNavElement).should("have.class", "sideNav-enter-done");
-      cy.get(aboutUsLinkElement).click();
+      cy.get(aboutMeLinkElement).click();
 
       cy.get(mobileNavElement).should("not.exist");
-      cy.url().should("include", "/o-nas");
-      cy.contains("h1", "O Nas").should("be.visible");
+      cy.url().should("include", "/o-mnie");
+      cy.contains("h1", "O mnie").should("be.visible");
 
       cy.get(hamburgerElement).click();
       cy.get(mobileNavElement).should("have.class", "sideNav-enter-done");

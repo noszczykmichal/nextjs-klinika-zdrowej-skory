@@ -1,32 +1,47 @@
 "use client";
 
 import { RevealWrapper } from "next-reveal";
+import { PortableText, type PortableTextBlock } from "next-sanity";
 
 import { HeroArticleData } from "@/types/types";
 import { cn } from "@/lib/utils";
+import { portableTextComponentConfig } from "@/utils/portableTextComponentConfig";
 
 interface HeroArticleProps {
   headerText: string;
   subheaderText?: string;
-  articleContent: HeroArticleData[];
+  articleContent?: HeroArticleData[];
+  portableArticleContent?: PortableTextBlock[];
 }
 
 export default function HeroArticle({
   headerText,
   subheaderText,
-  articleContent,
+  articleContent = [],
+  portableArticleContent = [],
 }: HeroArticleProps) {
-  const content = articleContent.map((el, index) => (
-    <p
-      className={cn(
-        (el.padding ?? index < articleContent.length - 1) && "pb-6.5",
-        el.bold && "font-semibold",
-      )}
-      key={el.id}
-    >
-      {el.paragraphContent}
-    </p>
-  ));
+  let content;
+
+  if (portableArticleContent.length > 0) {
+    content = (
+      <PortableText
+        value={portableArticleContent}
+        components={portableTextComponentConfig}
+      />
+    );
+  } else {
+    content = articleContent.map((el, index) => (
+      <p
+        className={cn(
+          (el.padding ?? index < articleContent.length - 1) && "pb-6.5",
+          el.bold && "font-semibold",
+        )}
+        key={el.id}
+      >
+        {el.paragraphContent}
+      </p>
+    ));
+  }
 
   return (
     <article>

@@ -12,6 +12,7 @@ import type {
   PrivacyPolicyDetails,
   BannerImageData,
   ImageMeta,
+  AboutMeDetails,
 } from "@/types/types";
 import { getObjectPosition, urlFor } from "@/utils/clientSideUtils";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
@@ -338,6 +339,32 @@ async function getPrivacyPolicyPageData() {
   return privacyPolicyData;
 }
 
+const getAboutMePageData = cache(async () => {
+  const ABOUT_ME_QUERY = `*[_id == "aboutMe"][0]{ 
+  metaDescription, 
+  mainImage, 
+  "mainImageMeta": mainImage.asset->metadata { dimensions, lqip }, 
+  altForMainImage, 
+  header, 
+  subHeader, 
+  aboutMeContent }`;
+
+  const aboutMeData = await client.fetch<AboutMeDetails>(
+    ABOUT_ME_QUERY,
+    {},
+    options,
+  );
+
+  if (!aboutMeData) {
+    return null;
+  }
+
+  const { mainImage, mainImageMeta } = aboutMeData;
+  const imageData = buildImageData(mainImage, mainImageMeta);
+
+  return { aboutMeData, imageData };
+});
+
 export {
   buildImageData,
   getCategoryPageData,
@@ -350,5 +377,6 @@ export {
   getSinglePostData,
   getPaginatedPosts,
   getPrivacyPolicyPageData,
+  getAboutMePageData,
   POSTS_PER_PAGE,
 };

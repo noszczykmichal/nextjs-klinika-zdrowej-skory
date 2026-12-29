@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <LayoutWrapper>
-      <MainBanner headerText="Poznaj Nas bliżej" />
+      <MainBanner headerText="Poznaj mnie bliżej" />
       <HeroArticle
         headerText="Miejsce tworzone z pasją i sercem"
         articleContent={homePageArticleContent}

@@ -13,7 +13,7 @@ export default function FeaturedPostsHeader() {
       easing="cubic-bezier(0.645, 0.045, 0.355, 1)"
     >
       <header>
-        <h2 className="text-center text-[28px] lg:text-[54px]">Nasz blog</h2>
+        <h2 className="text-center text-[28px] lg:text-[54px]">Mój blog</h2>
         <h3 className="text-magenta-100 text-center text-[15px] uppercase lg:text-[16px]">
           O kosmetologii i medycynie estetycznej
         </h3>

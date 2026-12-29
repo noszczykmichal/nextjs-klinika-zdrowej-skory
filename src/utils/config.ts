@@ -10,7 +10,7 @@ import {
 } from "@/types/types";
 
 export const navConfig: NavConfigItem[] = [
-  { id: "o-nas", label: "O Nas", href: "/o-nas" },
+  { id: "o-mnie", label: "O mnie", href: "/o-mnie" },
   {
     id: "zabiegi",
     label: "Zabiegi",
@@ -82,32 +82,9 @@ export const homePageArticleContent: HeroArticleData[] = [
     padding: false,
   },
   {
-    id: 16,
+    id: 8,
     paragraphContent: "Science of Beauty. Art of Longevity",
     bold: true,
-  },
-];
-
-export const aboutUsArticleContent: HeroArticleData[] = [
-  {
-    id: 1,
-    paragraphContent:
-      "Olga Noszczyk to doświadczona kosmetolog i szkoleniowiec. W Warszawie prowadzi gabinet kosmetologii estetycznej i regeneracyjnej, jest też założycielką Mazowieckiego Centrum Szkoleniowego. Specjalizuje się w kosmetologii holistycznej i hi-tech, łącząc wiedzę medyczną z nowoczesną technologią oraz indywidualnym podejściem do każdej osoby.",
-  },
-  {
-    id: 2,
-    paragraphContent:
-      "W swojej pracy skupia się na kompleksowej pielęgnacji skóry twarzy i ciała, zdrowym modelowaniu sylwetki oraz profilaktyce anti-aging. Jej pacjenci cenią ją za skuteczność, profesjonalizm i naturalne efekty terapii.",
-  },
-  {
-    id: 3,
-    paragraphContent:
-      "Jako edukatorka prowadzi autorskie kursy i szkolenia, wspierając rozwój specjalistów z branży beauty i kosmetologii. W Mazowieckim Centrum Szkoleniowym przekazuje wiedzę praktyczną i merytoryczną z zakresu kosmetologii, medycyny estetycznej, stylizacji rzęs i brwi oraz nowoczesnych technologii zabiegowych.",
-  },
-  {
-    id: 4,
-    paragraphContent:
-      "Olga Noszczyk łączy pasję do piękna z wysokimi standardami pracy, stawiając na jakość, bezpieczeństwo i rozwój – zarówno w pracy z klientami, jak i w edukacji profesjonalistów.",
   },
 ];
 
