@@ -77,7 +77,7 @@ export default async function BlogPage({
       <MainBanner
         headerText="Blog"
         customImage={blogPhoto}
-        customAlt="Olga Noszczyk w białym fartuchu medycznym przegląda atlas anatomii klinicznej twarzy z ilustracją struktur anatomicznych, w tle widoczne podręczniki medyczne na regale."
+        customAlt="Olga Noszczyk, kosmetolog, w białej marynarce ze złotymi guzikami, z dłonią przy policzku, na brązowym tle."
       />
       <ItemsList listItemsData={items} />
       <PostsPagination
