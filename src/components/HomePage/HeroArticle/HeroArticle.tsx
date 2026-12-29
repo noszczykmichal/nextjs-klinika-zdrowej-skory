@@ -64,7 +64,7 @@ export default function HeroArticle({
               {headerText}
             </h2>
             {subheaderText && (
-              <p className="mt-2 text-[clamp(1.25rem,2vw,1.5rem)] font-light">
+              <p className="mt-2 text-center text-[clamp(1.25rem,2vw,1.5rem)] font-light lg:text-left">
                 {subheaderText}
               </p>
             )}
